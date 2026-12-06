@@ -25,7 +25,9 @@ namespace WTReplay.Desktop
             string version = UsageNotice.CurrentVersion;
             string recorded = UsageNotice.ContentVersion(version, text);
             Require(text.Contains("MICROSOFT WINDOWS APP SDK", StringComparison.Ordinal)
-                && text.Contains("DISTRIBUTABLE CODE", StringComparison.Ordinal), "the full runtime terms accompany the acceptance text");
+                && text.Contains("BINDING ARBITRATION AND CLASS ACTION WAIVER", StringComparison.Ordinal), "the Windows App SDK terms accompany the acceptance text");
+            Require(text.Contains("MICROSOFT .NET LIBRARY", StringComparison.Ordinal)
+                && text.Contains("ADDITIONAL LICENSING REQUIREMENTS", StringComparison.Ordinal), "the .NET Library terms accompany the acceptance text");
             Require(!UsageNotice.HasAcceptedCurrentVersion(), "first launch needs consent");
             Require(!UsageNotice.IsAccepted("1", version, text), "the older version-only record requires confirmation");
             Require(UsageNotice.IsAccepted(recorded, version, text), "the current content keeps its consent");

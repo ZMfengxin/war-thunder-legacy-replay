@@ -11,6 +11,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>War Thunder Legacy Replay</Product>
     <AssemblyTitle>War Thunder Legacy Replay</AssemblyTitle>
+    <Version>1.0.1</Version>
     <UseWinUI>true</UseWinUI>
     <WindowsPackageType>None</WindowsPackageType>
     <EnableMsixTooling>true</EnableMsixTooling>
@@ -32,5 +33,6 @@
     <Content Include="..\..\src\historical-builds.json" Link="historical-builds.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\..\licenses\Windows-App-SDK.txt" LogicalName="WindowsAppSdkTerms.txt" />
+    <EmbeddedResource Include="..\..\licenses\Dotnet-Windows-Library.txt" LogicalName="DotnetLibraryTerms.txt" />
   </ItemGroup>
 </Project>
