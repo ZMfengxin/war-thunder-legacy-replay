@@ -2,10 +2,14 @@
 param(
     [switch] $NoRestore,
     [switch] $CreateArchive,
+    [switch] $PublicArchive,
     [string] $DistributionRoot = (Join-Path $PSScriptRoot 'dist')
 )
 
 $ErrorActionPreference = 'Stop'
+if ($PublicArchive -and -not $CreateArchive) {
+    throw '-PublicArchive requires -CreateArchive.'
+}
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT -or -not [Environment]::Is64BitOperatingSystem) {
     throw 'WTReplay Desktop requires 64-bit Windows.'
 }
@@ -61,7 +65,14 @@ try {
         }
     }
 
-    & $dotnet publish $entryProject --configuration Release --runtime win-x64 --self-contained true --no-restore --disable-build-servers --output $stagedApp
+    # Public packaging uses its own output so local builds cannot leave their symbols in the release.
+    $configuration = if ($PublicArchive) { 'PublicRelease' } else { 'Release' }
+    $publishArguments = @('publish', $entryProject, '--configuration', $configuration, '--runtime', 'win-x64',
+        '--self-contained', 'true', '--no-restore', '--disable-build-servers', '--output', $stagedApp)
+    if ($PublicArchive) {
+        $publishArguments += @('-p:Optimize=true', '-p:DebugType=None', '-p:DebugSymbols=false', "-p:PathMap=$projectRoot=/_/")
+    }
+    & $dotnet @publishArguments
     if ($LASTEXITCODE -ne 0) {
         throw "Desktop publish failed with exit code $LASTEXITCODE."
     }
@@ -75,7 +86,27 @@ try {
     if ($CreateArchive) {
         Add-Type -AssemblyName System.IO.Compression
         Add-Type -AssemblyName System.IO.Compression.FileSystem
-        [IO.Compression.ZipFile]::CreateFromDirectory($stagedApp, $stagedZip, [IO.Compression.CompressionLevel]::Optimal, $true)
+        if ($PublicArchive) {
+            foreach ($item in @('START-HERE.md', 'THIRD-PARTY-NOTICES.md', 'licenses')) {
+                Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stagedApp -Recurse
+            }
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'scripts/Setup-Windows-SDK.cmd') -Destination $stagedApp
+            $skip = @('Microsoft.Windows.SDK.NET.dll', 'WinRT.Runtime.dll')
+            $zip = [IO.Compression.ZipFile]::Open($stagedZip, [IO.Compression.ZipArchiveMode]::Create)
+            try {
+                foreach ($file in (Get-ChildItem -LiteralPath $stagedApp -Recurse -File)) {
+                    $relative = [IO.Path]::GetRelativePath($stagedApp, $file.FullName).Replace('\', '/')
+                    if ($relative -in $skip -or $file.Extension -ieq '.pdb') { continue }
+                    $entry = "War-Thunder-Legacy-Replay/$relative"
+                    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                        $zip, $file.FullName, $entry, [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+                }
+            } finally {
+                $zip.Dispose()
+            }
+        } else {
+            [IO.Compression.ZipFile]::CreateFromDirectory($stagedApp, $stagedZip, [IO.Compression.CompressionLevel]::Optimal, $true)
+        }
     }
 
     foreach ($process in (Get-CimInstance -ClassName Win32_Process -Filter "Name = 'WTReplay.Desktop.exe'")) {

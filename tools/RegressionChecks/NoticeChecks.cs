@@ -24,6 +24,8 @@ namespace WTReplay.Desktop
             string text = UsageNotice.Text;
             string version = UsageNotice.CurrentVersion;
             string recorded = UsageNotice.ContentVersion(version, text);
+            Require(text.Contains("MICROSOFT WINDOWS APP SDK", StringComparison.Ordinal)
+                && text.Contains("DISTRIBUTABLE CODE", StringComparison.Ordinal), "the full runtime terms accompany the acceptance text");
             Require(!UsageNotice.HasAcceptedCurrentVersion(), "first launch needs consent");
             Require(!UsageNotice.IsAccepted("1", version, text), "the older version-only record requires confirmation");
             Require(UsageNotice.IsAccepted(recorded, version, text), "the current content keeps its consent");
@@ -33,7 +35,7 @@ namespace WTReplay.Desktop
                 "a content change invalidates consent even if the manual version was not updated");
             Require(!UsageNotice.IsAccepted("1", version, text + "软件用途有更新。"),
                 "a version-only record cannot accept changed text");
-            Require(!UsageNotice.IsAccepted(recorded, "3", text), "an explicit revision requires fresh consent");
+            Require(!UsageNotice.IsAccepted(recorded, version + "-next", text), "an explicit revision requires fresh consent");
             Require(!UsageNotice.IsAccepted(null, version, text) && !UsageNotice.IsAccepted("unknown", version, text),
                 "missing or unknown consent requires confirmation");
 

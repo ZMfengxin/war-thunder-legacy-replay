@@ -7,14 +7,24 @@ namespace WTReplay.Desktop;
 
 internal static class UsageNotice
 {
-    internal const string CurrentVersion = "2";
+    internal const string CurrentVersion = "3";
     private const string AcceptedVersionSetting = "usageNoticeAcceptedVersion";
     private static string DatabasePath => Path.Combine(App.DataDirectory, "library.db");
 
-    internal const string Text = "本工具用于准备旧版客户端并播放旧版 .wrpl 录像。"
+    internal static string Text { get; } = "本工具用于准备旧版客户端并播放旧版 .wrpl 录像。"
         + "这是独立的社区项目。请使用合法取得的客户端和录像，并遵守相应许可。"
-        + "本工具按 PolyForm Noncommercial 1.0.0 提供。请按随附 LICENSE 的条款使用、修改和分发。"
-        + "旧版客户端播放录像时，请按引导先断网。";
+        + "本工具按 PolyForm Noncommercial 1.0.0 提供，商业使用需另获授权。"
+        + "旧版客户端播放录像时，请按引导先断网。\n\n"
+        + "本程序随附 Microsoft Windows App SDK。勾选同意即表示你也同意下方的 Microsoft 条款。\n\n"
+        + ReadWindowsAppSdkTerms();
+
+    private static string ReadWindowsAppSdkTerms()
+    {
+        using Stream stream = typeof(UsageNotice).Assembly.GetManifestResourceStream("WindowsAppSdkTerms.txt")
+            ?? throw new InvalidOperationException("Windows App SDK terms are missing from the build.");
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
 
     internal static bool HasAcceptedCurrentVersion()
     {

@@ -31,5 +31,6 @@
     <Content Include="..\..\src\versions.json" Link="versions.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\..\src\historical-builds.json" Link="historical-builds.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\..\licenses\Windows-App-SDK.txt" LogicalName="WindowsAppSdkTerms.txt" />
   </ItemGroup>
 </Project>

@@ -2,15 +2,21 @@
 
 一个独立的 Windows 社区工具，用于查看《War Thunder》本地录像的录制版号和对局信息，选择本机客户端，或用已登录的桌面 Steam 准备旧版客户端。旧录像由兼容的游戏客户端播放。
 
+## 下载与使用
+
+从 [GitHub Releases](https://github.com/ZMfengxin/war-thunder-legacy-replay/releases) 下载 Windows x64 压缩包。解压后按[使用说明](START-HERE.md)完成首次准备，再打开 `WTReplay.Desktop.exe`。
+
 ## 本地构建
 
 在 Windows x64 上安装 x64 .NET 10 SDK，使用 PowerShell 7 在项目根目录运行以下命令。
 
 ```powershell
-./build-modern.ps1 -CreateArchive
+./build-modern.ps1
 ```
 
 首次构建会通过 NuGet 还原依赖。运行文件位于 `dist/Modern/`，双击 `WTReplay.Desktop.exe` 打开播放器。也可通过 `WTREPLAY_DOTNET` 指定 `dotnet.exe`。
+
+需要生成与 GitHub Releases 同样结构的公开包时，运行 `./build-modern.ps1 -CreateArchive -PublicArchive`。
 
 构建桌面版后，可以运行 `./tools/RegressionChecks/run.ps1` 验证任务操作和使用须知。Core 检查和历史目录检查使用程序生成的测试样本。
 
@@ -23,4 +29,4 @@
 
 ## 许可
 
-本项目源码按 [PolyForm Noncommercial License 1.0.0](LICENSE) 提供。你可以在许可证允许的非商业范围内使用、修改和分发本项目。商业使用需另获授权。游戏和 Steam 等第三方内容适用各自的条款。
+本项目源码和构建产物按 [PolyForm Noncommercial License 1.0.0](LICENSE) 提供。你可以在许可证允许的非商业范围内使用、修改和分发本项目。商业使用需另获授权。随包依赖适用[各自的第三方许可](THIRD-PARTY-NOTICES.md)。
