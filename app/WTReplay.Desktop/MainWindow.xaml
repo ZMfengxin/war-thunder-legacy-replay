@@ -1,0 +1,1041 @@
+<Window
+    x:Class="WTReplay.Desktop.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WTReplay.Desktop"
+    Title="War Thunder Legacy Replay">
+    <Grid x:Name="Root" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" ActualThemeChanged="RootActualThemeChanged">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="AppTitleBar" Height="36" Padding="14,0,140,0" Background="Transparent">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <SymbolIcon Symbol="Video" Width="18" Height="18" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw"/>
+                <TextBlock Text="War Thunder Legacy Replay" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Style="{StaticResource LibraryCell}"/>
+            </StackPanel>
+        </Grid>
+
+        <NavigationView x:Name="Navigation" Grid.Row="1" PaneDisplayMode="Auto" OpenPaneLength="196" CompactModeThresholdWidth="0" ExpandedModeThresholdWidth="920"
+                        IsPaneToggleButtonVisible="False" IsBackButtonVisible="Collapsed" IsSettingsVisible="True" SelectionChanged="NavigationChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="wrpl录像文件" Tag="library" Icon="Video" IsSelected="True" />
+                <NavigationViewItem Content="旧版客户端" Tag="legacy" Icon="Clock" />
+                <NavigationViewItem Content="下载任务" Tag="downloads" Icon="Download" />
+                <NavigationViewItem Content="客户端" Tag="clients" Icon="Folder" />
+            </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Name="UsageGuideNavigation" Content="引导" Tag="help" Icon="Help"/>
+            </NavigationView.FooterMenuItems>
+
+            <Grid Padding="24,14,24,16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Spacing="8" Margin="0,0,0,8">
+                    <InfoBar x:Name="Notice" IsOpen="False" IsClosable="True" Severity="Informational"/>
+                    <InfoBar x:Name="UsageGuidePrompt" IsOpen="{Binding ShowUsageGuidePrompt, Mode=TwoWay}" IsClosable="True"
+                             Severity="Informational" Title="第一次使用？" Message="了解如何准备旧客户端并断网播放旧录像。">
+                        <InfoBar.ActionButton>
+                            <Button Content="查看引导" Click="ShowUsageGuide"/>
+                        </InfoBar.ActionButton>
+                    </InfoBar>
+                </StackPanel>
+
+                <!-- Page 1: Replay Library -->
+                <Grid x:Name="LibraryPage" Grid.Row="1" RowSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Header + Import actions -->
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="wrpl录像文件" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="{Binding LibrarySummary}" Style="{StaticResource Caption}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <Button Click="AddFolder" IsEnabled="{Binding IsIdle}" AutomationProperties.Name="添加文件夹">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE8B7;" FontSize="14"/>
+                                    <TextBlock Text="添加文件夹"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Click="AddFiles" IsEnabled="{Binding IsIdle}" Style="{StaticResource AccentButtonStyle}" AutomationProperties.Name="添加录像">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE710;" FontSize="14"/>
+                                    <TextBlock Text="添加录像"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Search + Filter -->
+                    <Grid Grid.Row="1" ColumnSpacing="10" RowSpacing="6">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="136"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <AutoSuggestBox x:Name="Search" PlaceholderText="搜索文件名、地图（中文或英文）或录制版本" QueryIcon="Find"
+                                        TextChanged="SearchChanged" AutomationProperties.Name="搜索录像"/>
+                        <ComboBox x:Name="StateFilter" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="0"
+                                  SelectionChanged="FilterChanged" AutomationProperties.Name="录像状态筛选">
+                            <x:String>全部状态</x:String>
+                            <x:String>已识别</x:String>
+                            <x:String>版号未知</x:String>
+                            <x:String>文件异常</x:String>
+                            <x:String>新录像</x:String>
+                            <x:String>旧录像</x:String>
+                        </ComboBox>
+                        <Button Grid.Column="2" AutomationProperties.Name="筛选录制日期" ToolTipService.ToolTip="按录制日期筛选录像">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE787;" FontSize="14"/>
+                                <TextBlock Text="{Binding DateFilterLabel}"/>
+                                <FontIcon Glyph="&#xE70D;" FontSize="10"/>
+                            </StackPanel>
+                            <Button.Flyout>
+                                <Flyout x:Name="ReplayDateFlyout" Opening="ReplayDateFilterOpening" Placement="BottomEdgeAlignedRight">
+                                    <StackPanel Width="300" Spacing="12">
+                                        <TextBlock Text="录制日期" Style="{StaticResource SectionTitle}"/>
+                                        <TextBlock Text="可只选开始或结束日期，包含所选当天。时间未知的录像会在限定日期后隐藏。"
+                                                   Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <local:PagedCalendarDatePicker x:Name="ReplayStartDate" Header="开始日期" PlaceholderText="不限开始日期"
+                                                                Style="{StaticResource DefaultCalendarDatePicker}"
+                                                                CalendarViewStyle="{StaticResource ReplayCalendarViewStyle}"
+                                                                DateFormat="{}{year.full}-{month.integer(2)}-{day.integer(2)}" HorizontalAlignment="Stretch"
+                                                                DateChanged="ReplayDateChanged" AutomationProperties.Name="录制开始日期"/>
+                                            <Button x:Name="ClearReplayStartDateButton" Grid.Column="1" VerticalAlignment="Bottom" Click="ClearReplayStartDate"
+                                                    AutomationProperties.Name="清空开始日期" ToolTipService.ToolTip="清空开始日期">
+                                                <FontIcon Glyph="&#xE711;" FontSize="12"/>
+                                            </Button>
+                                        </Grid>
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <local:PagedCalendarDatePicker x:Name="ReplayEndDate" Header="结束日期" PlaceholderText="不限结束日期"
+                                                                Style="{StaticResource DefaultCalendarDatePicker}"
+                                                                CalendarViewStyle="{StaticResource ReplayCalendarViewStyle}"
+                                                                DateFormat="{}{year.full}-{month.integer(2)}-{day.integer(2)}" HorizontalAlignment="Stretch"
+                                                                DateChanged="ReplayDateChanged" AutomationProperties.Name="录制结束日期"/>
+                                            <Button x:Name="ClearReplayEndDateButton" Grid.Column="1" VerticalAlignment="Bottom" Click="ClearReplayEndDate"
+                                                    AutomationProperties.Name="清空结束日期" ToolTipService.ToolTip="清空结束日期">
+                                                <FontIcon Glyph="&#xE711;" FontSize="12"/>
+                                            </Button>
+                                        </Grid>
+                                        <TextBlock x:Name="ReplayDateError" Text="结束日期不能早于开始日期，请重新选择。" Visibility="Collapsed"
+                                                   Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap"
+                                                   AutomationProperties.LiveSetting="Polite"/>
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Content="清除日期" Click="ClearReplayDateFilter" HorizontalAlignment="Left"/>
+                                            <Button x:Name="ApplyDateFilterButton" Grid.Column="1" Content="应用筛选" Click="ApplyReplayDateFilter"
+                                                    Style="{StaticResource AccentButtonStyle}"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                        <Button Grid.Column="3" Content="清除筛选" Click="ClearFilters" Visibility="{Binding HasActiveFilterVisibility}"
+                                ToolTipService.ToolTip="重置搜索、状态与日期筛选"/>
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="4" Text="{Binding DateFilterSummary}" Visibility="{Binding DateFilterVisibility}"
+                                   Style="{StaticResource Caption}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                    </Grid>
+
+                    <!-- Main Workspace: Framed Replay List + Adaptive Details Panel -->
+                    <Grid x:Name="ReplayWorkspace" Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition x:Name="DetailsColumn" Width="0"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" MinHeight="96"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Framed Virtualized List -->
+                        <Border AllowDrop="True" DragOver="DragOverFiles" Drop="DropFiles"
+                                Background="{ThemeResource LayerFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1" CornerRadius="8">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="2"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <ProgressBar IsIndeterminate="True" Visibility="{Binding BusyVisibility}"/>
+
+                                <!-- Replay column header -->
+                                <Border Grid.Row="1" Background="{ThemeResource ListHeaderBgBrush}"
+                                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                        BorderThickness="0,0,0,1" CornerRadius="7,7,0,0" Padding="12,6,24,6">
+                                    <Grid ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="104"/>
+                                            <ColumnDefinition Width="116"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="录像、地图与录制时间" Style="{StaticResource Caption}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="录制版本" Style="{StaticResource Caption}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="状态" Style="{StaticResource Caption}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+
+                                <ListView x:Name="ReplayList" Grid.Row="2" ItemsSource="{Binding VisibleReplays}"
+                                          SelectionMode="Single" KeyDown="ReplayListKeyDown"
+                                          Padding="4,4,4,4"
+                                          SelectionChanged="ReplaySelectionChanged" DoubleTapped="ReplayDoubleTapped"
+                                          ContainerContentChanging="ReplayContainerContentChanging"
+                                          AutomationProperties.Name="录像列表">
+                                    <ListView.Resources>
+                                        <ResourceDictionary>
+                                            <ResourceDictionary.ThemeDictionaries>
+                                                <ResourceDictionary x:Key="Light">
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#EEF3F9"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#E2EBF6"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#DCEBFA"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#CEE2F6"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#C0D8F2"/>
+                                                    <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="#0F172A"/>
+                                                    <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="#0F172A"/>
+                                                    <SolidColorBrush x:Key="ListViewItemForegroundSelectedPressed" Color="#0F172A"/>
+                                                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#005FB8"/>
+                                                </ResourceDictionary>
+                                                <ResourceDictionary x:Key="Default">
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#2C2C2C"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#333333"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#1D3B58"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#25486A"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#2C547C"/>
+                                                    <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="#F8FAFC"/>
+                                                    <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="#F8FAFC"/>
+                                                    <SolidColorBrush x:Key="ListViewItemForegroundSelectedPressed" Color="#F8FAFC"/>
+                                                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#60CDFF"/>
+                                                </ResourceDictionary>
+                                                <ResourceDictionary x:Key="HighContrast">
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{ThemeResource SystemColorHighlightColor}"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="{ThemeResource SystemColorHighlightColor}"/>
+                                                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="{ThemeResource SystemColorHighlightColor}"/>
+                                                    <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="{ThemeResource SystemColorHighlightTextColor}"/>
+                                                </ResourceDictionary>
+                                            </ResourceDictionary.ThemeDictionaries>
+                                        </ResourceDictionary>
+                                    </ListView.Resources>
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            <Setter Property="Padding" Value="8,6,12,6"/>
+                                            <Setter Property="Margin" Value="0,1"/>
+                                            <Setter Property="MinHeight" Value="52"/>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="104"/>
+                                                    <ColumnDefinition Width="116"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Spacing="2" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" Style="{StaticResource LibraryCell}" FontWeight="SemiBold"
+                                                               ToolTipService.ToolTip="{Binding Name}"/>
+                                                    <TextBlock Text="{Binding Subtitle}" Style="{StaticResource LibraryCell}" FontSize="12"
+                                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding Version}" Style="{StaticResource LibraryCell}"
+                                                           FontSize="13" VerticalAlignment="Center"/>
+                                                <Grid Grid.Column="2" VerticalAlignment="Center">
+                                                    <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding CurrentVisibility}"
+                                                            Background="{ThemeResource StatusReadyBgBrush}" BorderBrush="{ThemeResource StatusReadyBorderBrush}">
+                                                        <TextBlock Text="新录像" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusReadyFgBrush}"/>
+                                                    </Border>
+                                                    <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding ValidVisibility}"
+                                                            Background="{ThemeResource StatusNeutralBgBrush}" BorderBrush="{ThemeResource StatusNeutralBorderBrush}">
+                                                        <TextBlock Text="{Binding Status}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusNeutralFgBrush}"/>
+                                                    </Border>
+                                                    <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding InvalidVisibility}"
+                                                            Background="{ThemeResource StatusWarnBgBrush}" BorderBrush="{ThemeResource StatusWarnBorderBrush}">
+                                                        <StackPanel Orientation="Horizontal" Spacing="5">
+                                                            <FontIcon Glyph="&#xE7BA;" FontSize="11" Foreground="{ThemeResource StatusWarnFgBrush}"/>
+                                                            <TextBlock Text="{Binding Status}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusWarnFgBrush}"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </Grid>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+
+                                <!-- Empty Library State -->
+                                <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="380" Padding="24"
+                                            Spacing="10" Visibility="{Binding EmptyVisibility}">
+                                    <FontIcon Glyph="&#xE714;" FontSize="36" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                    <TextBlock Text="尚未添加wrpl录像文件" FontSize="18" FontWeight="SemiBold" TextAlignment="Center"/>
+                                    <TextBlock Text="将 .wrpl 文件或文件夹拖到这里，即可查看录像的录制版号和时间。"
+                                               Style="{StaticResource Caption}" TextAlignment="Center"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" Margin="0,4,0,0">
+                                        <Button Content="添加文件夹" Click="AddFolder" IsEnabled="{Binding IsIdle}"/>
+                                        <Button Content="添加录像" Click="AddFiles" IsEnabled="{Binding IsIdle}" Style="{StaticResource AccentButtonStyle}"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Empty Filter State -->
+                                <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="340" Padding="24"
+                                            Spacing="10" Visibility="{Binding FilterEmptyVisibility}">
+                                    <FontIcon Glyph="&#xE721;" FontSize="32" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                    <TextBlock Text="没有符合筛选条件的录像" FontSize="18" FontWeight="SemiBold" TextAlignment="Center"/>
+                                    <TextBlock Text="试试调整搜索词、状态或录制日期，也可以清除筛选查看全部录像。" Style="{StaticResource Caption}" TextAlignment="Center"/>
+                                    <Button Content="清除筛选" Click="ClearFilters" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Single Replay Details Card (adapts between right column and compact bottom bar) -->
+                        <Border x:Name="DetailsPane" Visibility="Collapsed"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1" CornerRadius="8">
+                            <Grid>
+                                <!-- Wide Details Layout (Right Column) -->
+                                <ScrollViewer x:Name="DetailsWidePanel" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel Spacing="8" Padding="16,12">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="{Binding DetailStatusText}" VerticalAlignment="Center" Style="{StaticResource Caption}"/>
+                                            <Border Style="{StaticResource StatusPillBorder}"
+                                                    Background="{ThemeResource StatusNeutralBgBrush}" BorderBrush="{ThemeResource StatusNeutralBorderBrush}">
+                                                <TextBlock Text="{Binding DetailVersion}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusNeutralFgBrush}"/>
+                                            </Border>
+                                        </StackPanel>
+
+                                        <TextBlock Text="{Binding DetailName}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"
+                                                   TextTrimming="CharacterEllipsis" MaxLines="2" ToolTipService.ToolTip="{Binding DetailName}"/>
+
+                                        <!-- Primary & Secondary Replay Actions -->
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Button Style="{StaticResource AccentButtonStyle}" Click="ChooseReplayClient" AutomationProperties.Name="选择客户端"
+                                                    Content="选择客户端" IsEnabled="{Binding CanChooseForReplay}"/>
+                                            <Button Content="移出列表" Click="RemoveSelected" IsEnabled="{Binding CanRemoveReplay}"
+                                                    ToolTipService.ToolTip="仅从列表移除记录，保留原始录像文件"/>
+                                        </StackPanel>
+
+                                        <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="{Binding DetailMatchHint}" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="地图与任务" Style="{StaticResource Caption}"/>
+                                            <TextBlock Text="{Binding DetailMapDisplay}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding DetailMapRaw}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                        </StackPanel>
+
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="录制时间与文件" Style="{StaticResource Caption}"/>
+                                            <TextBlock Text="{Binding DetailDate}"/>
+                                            <TextBlock Text="{Binding DetailFileInfo}" Style="{StaticResource Caption}"/>
+                                        </StackPanel>
+
+                                        <Expander Header="文件位置" HorizontalAlignment="Stretch">
+                                            <StackPanel Spacing="8">
+                                                <TextBlock Text="{Binding DetailPath}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                                <Button Content="打开所在文件夹" Click="OpenReplayFolder" HorizontalAlignment="Left"/>
+                                            </StackPanel>
+                                        </Expander>
+                                    </StackPanel>
+                                </ScrollViewer>
+
+                                <!-- Compact Details Layout (Narrow Window Bottom Card) -->
+                                <ScrollViewer x:Name="DetailsCompactPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                                    <Grid Padding="12,8" RowSpacing="4">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding DetailName}" FontSize="14" FontWeight="SemiBold" Style="{StaticResource LibraryCell}"
+                                                       VerticalAlignment="Center" ToolTipService.ToolTip="{Binding DetailName}"/>
+                                            <Border Grid.Column="1" Style="{StaticResource StatusPillBorder}"
+                                                    Background="{ThemeResource StatusNeutralBgBrush}" BorderBrush="{ThemeResource StatusNeutralBorderBrush}">
+                                                <TextBlock Text="{Binding DetailVersion}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusNeutralFgBrush}"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                <Button Content="选择客户端" Style="{StaticResource AccentButtonStyle}" Click="ChooseReplayClient"
+                                                        IsEnabled="{Binding CanChooseForReplay}"/>
+                                                <Button Content="移出" Click="RemoveSelected" IsEnabled="{Binding CanRemoveReplay}"
+                                                        AutomationProperties.Name="移出列表" ToolTipService.ToolTip="仅从列表移除记录，保留原始录像文件"/>
+                                                <Button Content="完整详情">
+                                                    <Button.Flyout>
+                                                        <Flyout x:Name="ReplayDetailsFlyout" Placement="Top" Opening="ReplayDetailsOpening">
+                                                            <ScrollViewer x:Name="ReplayDetailsContent" Width="390" MaxHeight="460"
+                                                                          VerticalScrollBarVisibility="Auto" AutomationProperties.Name="录像完整详情">
+                                                                <StackPanel Spacing="10">
+                                                                    <TextBlock Text="{Binding DetailName}" FontSize="17" FontWeight="SemiBold"
+                                                                               TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                                                                    <TextBlock Text="{Binding DetailStatusText}" FontWeight="SemiBold"/>
+                                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                                        <TextBlock Text="录制版本："/>
+                                                                        <TextBlock Text="{Binding DetailVersion}"/>
+                                                                    </StackPanel>
+                                                                    <StackPanel Spacing="3">
+                                                                        <TextBlock Text="客户端选择" Style="{StaticResource Caption}"/>
+
+                                                                        <TextBlock Text="{Binding DetailMatchHint}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                                                    </StackPanel>
+                                                                    <StackPanel Spacing="3">
+                                                                        <TextBlock Text="地图与任务" Style="{StaticResource Caption}"/>
+                                                                        <TextBlock Text="{Binding DetailMapDisplay}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                                        <TextBlock Text="{Binding DetailMapRaw}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                                                    </StackPanel>
+                                                                    <StackPanel Spacing="3">
+                                                                        <TextBlock Text="录制时间与文件" Style="{StaticResource Caption}"/>
+                                                                        <TextBlock Text="{Binding DetailDate}"/>
+                                                                        <TextBlock Text="{Binding DetailFileInfo}" Style="{StaticResource Caption}"/>
+                                                                    </StackPanel>
+                                                                    <StackPanel Spacing="8">
+                                                                        <TextBlock Text="文件位置" Style="{StaticResource Caption}"/>
+                                                                        <TextBlock Text="{Binding DetailPath}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                                                        <Button Content="打开所在文件夹" Click="OpenReplayFolder" HorizontalAlignment="Left"/>
+                                                                    </StackPanel>
+                                                                </StackPanel>
+                                                            </ScrollViewer>
+                                                        </Flyout>
+                                                    </Button.Flyout>
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid Grid.Row="1" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5">
+                                                <TextBlock Text="{Binding DetailMapDisplay}" Style="{StaticResource Caption}" MaxLines="1"/>
+                                                <TextBlock Text="·" Style="{StaticResource Caption}"/>
+                                                <TextBlock Text="{Binding DetailDate}" Style="{StaticResource Caption}" MaxLines="1"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <Button Grid.Row="3" Content="查看下载任务" Visibility="{Binding PendingVisibility}" Click="OpenDownloads"
+                            HorizontalAlignment="Right"/>
+                </Grid>
+
+                <!-- Page 2: Download Tasks -->
+                <Grid x:Name="DownloadsPage" Grid.Row="1" Visibility="Collapsed" RowSpacing="14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="下载任务" Style="{StaticResource PageTitle}"/>
+                                <Border Style="{StaticResource StatusPillBorder}" VerticalAlignment="Center"
+                                        Background="{ThemeResource StatusNeutralBgBrush}" BorderBrush="{ThemeResource StatusNeutralBorderBrush}">
+                                    <TextBlock Text="{Binding QueueStatusText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusNeutralFgBrush}"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="{Binding QueueHint}" Style="{StaticResource Caption}" TextWrapping="Wrap" MaxWidth="600"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Steam download channel card (scoped to download feature) -->
+                    <Border Grid.Row="1" Style="{StaticResource SettingsCard}" Padding="16,12">
+                        <Grid ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="4" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="Steam 历史客户端下载通道" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding SteamReadyVisibility}"
+                                            Background="{ThemeResource StatusReadyBgBrush}" BorderBrush="{ThemeResource StatusReadyBorderBrush}">
+                                        <TextBlock Text="{Binding SteamBadgeText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusReadyFgBrush}"/>
+                                    </Border>
+                                    <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding SteamSetupVisibility}"
+                                            Background="{ThemeResource StatusWarnBgBrush}" BorderBrush="{ThemeResource StatusWarnBorderBrush}">
+                                        <TextBlock Text="{Binding SteamBadgeText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusWarnFgBrush}"/>
+                                    </Border>
+                                    <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding SteamBlockedVisibility}"
+                                            Background="{ThemeResource StatusWarnBgBrush}" BorderBrush="{ThemeResource StatusWarnBorderBrush}">
+                                        <TextBlock Text="{Binding SteamBadgeText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusWarnFgBrush}"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="{Binding SteamStatus}" Style="{StaticResource Caption}" TextWrapping="Wrap"
+                                           AutomationProperties.LiveSetting="Polite"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Button Content="检查 Steam" Click="CheckSteam" IsEnabled="{Binding CanCheckSteam}"/>
+                                <Button Content="下载设置" Click="OpenSettings"/>
+                                <Button Content="手动下载教程" Click="ShowManualDownloadGuide"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <ListView Grid.Row="2" ItemsSource="{Binding VisibleJobs}" SelectionMode="None" HorizontalContentAlignment="Stretch">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="0,6"/>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="18,16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                                    <Grid RowSpacing="14" AutomationProperties.Name="{Binding AutomationName}">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Spacing="8">
+                                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                                <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding IsActiveVisibility}"
+                                                        Background="{ThemeResource StatusPendingBgBrush}" BorderBrush="{ThemeResource StatusPendingBorderBrush}">
+                                                    <TextBlock Text="{Binding Stage}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusPendingFgBrush}"/>
+                                                </Border>
+                                                <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding IsReadyVisibility}"
+                                                        Background="{ThemeResource StatusReadyBgBrush}" BorderBrush="{ThemeResource StatusReadyBorderBrush}">
+                                                    <TextBlock Text="{Binding Stage}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusReadyFgBrush}"/>
+                                                </Border>
+                                                <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding IsPausedVisibility}"
+                                                        Background="{ThemeResource StatusWarnBgBrush}" BorderBrush="{ThemeResource StatusWarnBorderBrush}">
+                                                    <TextBlock Text="{Binding Stage}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusWarnFgBrush}"/>
+                                                </Border>
+                                                <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding IsFailedVisibility}"
+                                                        Background="{ThemeResource StatusWarnBgBrush}" BorderBrush="{ThemeResource StatusWarnBorderBrush}">
+                                                    <TextBlock Text="{Binding Stage}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusWarnFgBrush}"/>
+                                                </Border>
+                                                <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding IsInactiveVisibility}"
+                                                        Background="{ThemeResource StatusNeutralBgBrush}" BorderBrush="{ThemeResource StatusNeutralBorderBrush}">
+                                                    <TextBlock Text="{Binding Stage}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusNeutralFgBrush}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding BuildSubtitle}" Style="{StaticResource Caption}"/>
+                                            <StackPanel Spacing="8" Visibility="{Binding ProgressVisibility}" Margin="0,6,0,2">
+                                                <Grid ColumnSpacing="12">
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Activity}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding ProgressText}" Style="{StaticResource Caption}" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <ProgressBar Value="{Binding Progress}" IsIndeterminate="{Binding IsIndeterminate}" Height="6"
+                                                             AutomationProperties.Name="{Binding Activity}"/>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                                            <TextBlock Text="{Binding RecoveryHint}" TextWrapping="Wrap" Style="{StaticResource Caption}" Visibility="{Binding RecoveryVisibility}"/>
+                                            <Expander Header="待清理的剩余内容" IsExpanded="True" Visibility="{Binding RemainingPathsVisibility}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                                <TextBlock Text="{Binding RemainingPaths}" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                                            </Expander>
+                                            <Expander Header="安装位置" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                                <TextBlock Text="{Binding Location}" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                                            </Expander>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left">
+                                            <Button Tag="{Binding Id}" Click="PauseJob" Visibility="{Binding PauseVisibility}" IsEnabled="{Binding CanPause}" AutomationProperties.Name="暂停任务">
+                                                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE769;" FontSize="14"/><TextBlock Text="暂停"/></StackPanel>
+                                            </Button>
+                                            <Button Tag="{Binding Id}" Click="ContinueJob" Visibility="{Binding ContinueVisibility}" IsEnabled="{Binding CanRetry}" Style="{StaticResource AccentButtonStyle}" AutomationProperties.Name="继续任务">
+                                                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE768;" FontSize="14"/><TextBlock Text="继续"/></StackPanel>
+                                            </Button>
+                                            <Button Tag="{Binding}" Click="DeleteJob" IsEnabled="{Binding CanDelete}" AutomationProperties.Name="删除任务及专属文件">
+                                                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE74D;" FontSize="14"/><TextBlock Text="删除"/></StackPanel>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <!-- Empty Download Queue State -->
+                    <Border Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420"
+                            Style="{StaticResource SettingsCard}" Padding="28,24" Visibility="{Binding HasNoJobsVisibility}">
+                        <StackPanel Spacing="10" HorizontalAlignment="Center">
+                            <FontIcon Glyph="&#xE896;" FontSize="34" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock Text="{Binding EmptyJobsTitle}" FontSize="18" FontWeight="SemiBold" TextAlignment="Center"/>
+                            <TextBlock Text="{Binding EmptyJobsHint}" Style="{StaticResource Caption}" TextAlignment="Center" TextWrapping="Wrap"/>
+                            <Button Content="前往旧版客户端" Click="OpenLegacyClients" Style="{StaticResource AccentButtonStyle}"
+                                    HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Page 3: Legacy Client Downloads -->
+                <ScrollViewer x:Name="LegacyClientsPage" Grid.Row="1" Visibility="Collapsed"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="14" Padding="0,0,4,12">
+                        <StackPanel Spacing="4" Margin="0,0,0,2">
+                            <TextBlock Text="旧版客户端" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="按录像版号选择历史版本，下载任务会显示在“下载任务”页。" Style="{StaticResource Caption}"/>
+                            <TextBlock Text="{Binding CurrentVersionSummary}" Style="{StaticResource Caption}"/>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource SettingsCard}" Padding="16,14">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="历史版本目录" Style="{StaticResource SectionTitle}"/>
+                                <TextBlock Text="{Binding IndexSummary}" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding HistoryCatalogSummary}" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button Content="扫描 Steam 日志" Click="DiscoverHistoricalBuilds" IsEnabled="{Binding IsIdle}"/>
+                                    <Button Content="导入历史目录" Click="ImportHistoricalBuilds" IsEnabled="{Binding IsIdle}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button Content="自动核对全部版本" Click="VerifyHistoricalBuilds" IsEnabled="{Binding IsIdle}"/>
+                                    <Button Content="停止核对" Click="StopHistoricalBuildVerification"
+                                            IsEnabled="{Binding HistoricalVerificationStopEnabled}"
+                                            Visibility="{Binding HistoricalVerificationStopVisibility}"/>
+                                </StackPanel>
+                                <ProgressBar Value="{Binding HistoricalOperationProgress}" Maximum="1"
+                                             IsIndeterminate="{Binding HistoricalOperationIsIndeterminate}"
+                                             Visibility="{Binding HistoricalOperationProgressVisibility}" Height="8"/>
+                                <TextBlock Text="{Binding HistoricalOperationProgressText}"
+                                           Visibility="{Binding HistoricalOperationProgressVisibility}" Style="{StaticResource Caption}"/>
+                                <TextBlock Text="{Binding HistoricalOperationStatus}" Visibility="{Binding HistoricalOperationStatusVisibility}" TextWrapping="Wrap"/>
+                                <Button Content="开启 Steam 后台连接" Click="EnableSteamBackgroundConnection"
+                                        IsEnabled="{Binding CanCheckSteam}" HorizontalAlignment="Left"/>
+                                <TextBlock Text="扫描 Steam 日志会补充本机保留的历史记录，更早的记录可通过导入历史目录补充。自动核对复用已登录的 Steam 客户端，请保持 Steam 运行。首次连接失败时，点击“开启 Steam 后台连接”并按提示重启 Steam。软件会逐项读取缺少的清单和版号文件，复用已校验资料。版号核实后进入下方安装列表。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingsCard}" Padding="16,14">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.15*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="可安装的历史构建" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock Text="这里只显示版号已核实的旧版 Build，最新版会排除。待核实候选需先在上方核对，确认版号后才会进入此列表。列表可滚动查看更多。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                                    <Grid Height="280">
+                                        <ListView x:Name="LegacyBuildList" SelectionMode="Single" IsEnabled="{Binding IsIdle}"
+                                                  SelectionChanged="LegacyBuildSelectionChanged"
+                                                  AutomationProperties.Name="可安装的历史客户端构建">
+                                            <ListView.ItemContainerStyle>
+                                                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                    <Setter Property="Padding" Value="8,5"/>
+                                                </Style>
+                                            </ListView.ItemContainerStyle>
+                                            <ListView.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="{Binding Label}" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ListView.ItemTemplate>
+                                        </ListView>
+                                        <Border x:Name="LegacyBuildEmpty" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                Visibility="Collapsed" Padding="16">
+                                            <StackPanel Spacing="8" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                <TextBlock Text="暂无已核实的历史构建" FontWeight="SemiBold" TextAlignment="Center"/>
+                                                <TextBlock Text="当前目录还没有可直接安装的已核实构建。扫描 Steam 日志或核对录像版号后，可在此选择历史版本。已有客户端可直接导入使用。" Style="{StaticResource Caption}"
+                                                           TextAlignment="Center" TextWrapping="Wrap"/>
+                                                <Button Content="导入已有客户端" Click="ImportClient"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Spacing="10">
+                                    <TextBlock Text="下载信息" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock x:Name="LegacyInstallDetail" Text="先选择一个历史版本。" TextWrapping="Wrap" IsTextSelectionEnabled="True"
+                                               Style="{StaticResource Caption}"/>
+                                    <TextBlock Text="安装位置" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding StorageRoot}" Style="{StaticResource Caption}" TextWrapping="Wrap"
+                                               IsTextSelectionEnabled="True"/>
+                                    <Button x:Name="LegacyInstallButton" Content="下载并安装" Click="InstallLegacyClient"
+                                            IsEnabled="False" Style="{StaticResource AccentButtonStyle}"
+                                            HorizontalAlignment="Stretch"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button Content="更改安装位置" Click="ChooseStorage" IsEnabled="{Binding IsIdle}"/>
+                                        <Button Content="下载设置" Click="OpenSettings"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <InfoBar IsOpen="True" IsClosable="False" Severity="Warning" Title="播放旧录像前请先断网"
+                                 Message="完成下载和校验后，手动断开 Wi-Fi 或网线。使用有线连接时，也可在“Windows 设置 > 网络和 Internet > 高级网络设置 > 网络适配器”中禁用以太网。退出旧客户端后再恢复网络。"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Page 4: Clients -->
+                <Grid x:Name="ClientsPage" Grid.Row="1" Visibility="Collapsed" RowSpacing="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="客户端" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="{Binding CurrentVersionSummary}" Style="{StaticResource Caption}"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Click="ImportClient" VerticalAlignment="Center" Style="{StaticResource AccentButtonStyle}" AutomationProperties.Name="导入已有客户端">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE8E5;" FontSize="14"/>
+                                <TextBlock Text="导入已有客户端"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <ListView Grid.Row="1" ItemsSource="{Binding Clients}" SelectionMode="None">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="0,6"/>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="18,15" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                                    <Grid ColumnSpacing="16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="7">
+                                            <TextBlock Text="{Binding DisplayName}" FontSize="17" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding VersionRole}" FontWeight="SemiBold" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                                            <TextBlock Text="{Binding UsageNote}" Style="{StaticResource Caption}"/>
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <Border Style="{StaticResource StatusPillBorder}"
+                                                        Background="{ThemeResource StatusNeutralBgBrush}" BorderBrush="{ThemeResource StatusNeutralBorderBrush}">
+                                                    <TextBlock Text="{Binding VersionText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusNeutralFgBrush}"/>
+                                                </Border>
+                                                <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding IsHealthyVisibility}"
+                                                        Background="{ThemeResource StatusReadyBgBrush}" BorderBrush="{ThemeResource StatusReadyBorderBrush}">
+                                                    <TextBlock Text="{Binding HealthText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusReadyFgBrush}"/>
+                                                </Border>
+                                                <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding NeedsRepairVisibility}"
+                                                        Background="{ThemeResource StatusWarnBgBrush}" BorderBrush="{ThemeResource StatusWarnBorderBrush}">
+                                                    <TextBlock Text="{Binding HealthText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusWarnFgBrush}"/>
+                                                </Border>
+                                                <Border Style="{StaticResource StatusPillBorder}"
+                                                        Background="{ThemeResource StatusDownloadBgBrush}" BorderBrush="{ThemeResource StatusDownloadBorderBrush}">
+                                                    <TextBlock Text="{Binding DateText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusDownloadFgBrush}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding StatusNote}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                            <TextBlock Text="{Binding VerificationText}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                            <Button Content="打开目录" Tag="{Binding Path}" Click="OpenFolderFromTag"/>
+                                            <Button Content="校验文件" Tag="{Binding Path}" Click="VerifyClient"/>
+                                            <Button Content="卸载" Tag="{Binding Path}" Click="UninstallClient"
+                                                    Visibility="{Binding UninstallVisibility}" AutomationProperties.Name="{Binding UninstallAutomationName}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <!-- Empty Clients State -->
+                    <Border Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420"
+                            Style="{StaticResource SettingsCard}" Padding="28,24" Visibility="{Binding HasNoClientsVisibility}">
+                        <StackPanel Spacing="10" HorizontalAlignment="Center">
+                            <FontIcon Glyph="&#xE8B7;" FontSize="34" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock Text="尚未登记可用客户端" FontSize="18" FontWeight="SemiBold" TextAlignment="Center"/>
+                            <TextBlock Text="导入硬盘上已有的战争雷霆客户端，或前往“旧版客户端”页下载历史版本。"
+                                       Style="{StaticResource Caption}" TextAlignment="Center"/>
+                            <Button Content="导入已有客户端" Click="ImportClient" Style="{StaticResource AccentButtonStyle}"
+                                    HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Page 5: Settings -->
+                <ScrollViewer x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed">
+                    <StackPanel Spacing="14" HorizontalAlignment="Stretch" Padding="0,0,4,12">
+                        <StackPanel Spacing="4" Margin="0,0,0,4">
+                            <TextBlock Text="设置" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="配置当前客户端、存储位置、Steam 下载通道与界面外观" Style="{StaticResource Caption}"/>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="当前客户端与新录像" Style="{StaticResource SectionTitle}"/>
+                                <TextBlock Text="{Binding CurrentVersionSummary}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding CurrentClientPath}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                <TextBlock Text="以已更新到最新版的日常游戏目录为准。游戏更新后点击“刷新版本”。新录像的录制版号须与当前客户端完全相同。" Style="{StaticResource Caption}"/>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button Content="刷新版本" Click="RefreshCurrentVersion" IsEnabled="{Binding IsIdle}"/>
+                                    <Button Content="指定当前客户端" Click="ChooseCurrentClient" IsEnabled="{Binding IsIdle}"/>
+                                    <Button Content="恢复自动识别" Click="ResetCurrentClient" IsEnabled="{Binding HasCustomCurrentClient}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Card 1: Storage -->
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="客户端资料库" Style="{StaticResource SectionTitle}"/>
+                                <TextBlock Text="下载、校验并组装完成的历史客户端会统一保存在这个文件夹中，建议选择剩余空间充足的磁盘。" Style="{StaticResource Caption}"/>
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding StorageRoot}" IsReadOnly="True" AutomationProperties.Name="客户端资料库位置"/>
+                                    <Button Grid.Column="1" Content="选择位置" Click="ChooseStorage" IsEnabled="{Binding CanCheckSteam}"/>
+                                    <Button Grid.Column="2" Content="打开目录" Click="OpenStorageFolder"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Card 2: Steam Download Configuration -->
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="历史客户端下载（Steam）" Style="{StaticResource SectionTitle}"/>
+                                        <TextBlock Text="Steam 已登录会话仅用于控制台下载历史文件；导入、识别、浏览录像与本地播放均不依赖 Steam。" Style="{StaticResource Caption}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                                        <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding SteamReadyVisibility}"
+                                                Background="{ThemeResource StatusReadyBgBrush}" BorderBrush="{ThemeResource StatusReadyBorderBrush}">
+                                            <TextBlock Text="{Binding SteamBadgeText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusReadyFgBrush}"/>
+                                        </Border>
+                                        <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding SteamSetupVisibility}"
+                                                Background="{ThemeResource StatusWarnBgBrush}" BorderBrush="{ThemeResource StatusWarnBorderBrush}">
+                                            <TextBlock Text="{Binding SteamBadgeText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusWarnFgBrush}"/>
+                                        </Border>
+                                        <Border Style="{StaticResource StatusPillBorder}" Visibility="{Binding SteamBlockedVisibility}"
+                                                Background="{ThemeResource StatusWarnBgBrush}" BorderBrush="{ThemeResource StatusWarnBorderBrush}">
+                                            <TextBlock Text="{Binding SteamBadgeText}" Style="{StaticResource StatusPillText}" Foreground="{ThemeResource StatusWarnFgBrush}"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{Binding SteamStatus}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                                <TextBlock Text="{Binding SteamPath}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button Content="检查 Steam" Click="CheckSteam" Style="{StaticResource AccentButtonStyle}"
+                                            IsEnabled="{Binding CanCheckSteam}"/>
+                                    <Button Content="配置下载暂存" Click="ConfigureSteam" IsEnabled="{Binding CanCheckSteam}"/>
+                                    <Button Content="手动指定 steam.exe" Click="ChooseSteam" IsEnabled="{Binding CanCheckSteam}"/>
+                                </StackPanel>
+                                <Button Content="开启 Steam 后台连接" Click="EnableSteamBackgroundConnection"
+                                        Visibility="{Binding SteamEnableBridgeVisibility}" IsEnabled="{Binding CanCheckSteam}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Card 3: Appearance -->
+                        <Border Style="{StaticResource SettingsCard}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3" VerticalAlignment="Center">
+                                    <TextBlock Text="界面外观" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock Text="切换浅色、深色或跟随 Windows 系统主题，列表选中与状态标识会自动适配对比度" Style="{StaticResource Caption}"/>
+                                </StackPanel>
+                                <ComboBox x:Name="ThemePicker" Grid.Column="1" SelectedIndex="0" SelectionChanged="ThemeChanged"
+                                          MinWidth="160" VerticalAlignment="Center" AutomationProperties.Name="界面主题">
+                                    <x:String>跟随系统</x:String>
+                                    <x:String>浅色</x:String>
+                                    <x:String>深色</x:String>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+
+                        <!-- Card 4: Version Index & Data -->
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="版本索引与本地数据" Style="{StaticResource SectionTitle}"/>
+                                        <TextBlock Text="{Binding IndexSummary}" Style="{StaticResource Caption}"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Button Content="导入版本索引" Click="ImportIndex" HorizontalAlignment="Right"/>
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                                        <TextBlock Text="录像索引、任务队列与设置记录保存在以下本地目录：" Style="{StaticResource Caption}"/>
+                                        <TextBlock Text="{Binding DataLocation}" Style="{StaticResource Caption}" IsTextSelectionEnabled="True"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="打开数据目录" Click="OpenDataFolder" VerticalAlignment="Center"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <ScrollViewer x:Name="HelpPage" Grid.Row="1" Visibility="Collapsed" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="20" MaxWidth="720" HorizontalAlignment="Left" Padding="0,0,12,20">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="引导" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="从导入 .wrpl 录像到准备历史客户端，再到断网播放，按下面的顺序操作。已有历史客户端时可以直接导入。" TextWrapping="Wrap"/>
+                            <TextBlock Text=".wrpl 保存的是对局回放数据，需要游戏客户端读取。下载历史客户端可能占用65~85G，请先确认磁盘空间。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <Expander x:Name="ManualDownloadGuide" Header="手动下载教程" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                            <StackPanel Spacing="16">
+                                <TextBlock Text="自动下载遇到问题时，可以用 Steam 控制台手动下载旧版客户端。适用于 Windows Steam 版。开始前先暂停软件里的下载任务，等 Steam 中的历史下载结束，并确认磁盘有足够空间。" TextWrapping="Wrap"/>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="1  查到同一个 Build 的两份清单" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                    <TextBlock Text="先记下录像列表里的录制版号。版号未知时，用对局日期缩小范围。Windows 显示的文件修改时间可能随复制或解压而变化，只能当线索。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="到软件的“旧版客户端”页对照版号，记下选中版本的 Build 编号。再到 SteamDB 的更新记录里，找这个编号对应的公开构建。记下它所用的两个 Manifest ID，也就是下载时要用的清单编号。236394 是 Windows 程序，236391 是游戏资源。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="如果那次更新只改了其中一个仓库，另一个可能沿用同一公开分支在当时使用的上一份清单。两份清单都核对到该 Build 后再下载。" TextWrapping="Wrap"/>
+                                    <HyperlinkButton Content="打开 SteamDB 更新记录" NavigateUri="https://steamdb.info/app/236390/history/" Padding="0,4"/>
+                                    <HyperlinkButton Content="打开 SteamDB 仓库列表" NavigateUri="https://steamdb.info/app/236390/depots/" Padding="0,4"/>
+                                </StackPanel>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="2  在 Steam 控制台分别下载" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                    <TextBlock Text="保持联网并登录 Steam。按 Win+R 打开 Windows 的“运行”，输入下面这行地址并回车。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="steam://open/console" FontFamily="Consolas" IsTextSelectionEnabled="True" TextWrapping="Wrap"/>
+                                    <TextBlock Text="先确认软件任务已暂停、Steam 中正在进行的历史下载已结束。输入下面的命令，检查之前是否只让 Steam 下载指定文件。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="sDepotDownloadFileFilter" FontFamily="Consolas" IsTextSelectionEnabled="True" TextWrapping="Wrap"/>
+                                    <TextBlock Text="正常结果应为 &quot;sDepotDownloadFileFilter&quot; = &quot;&quot;。如果等号后还有文件名，输入下面的命令清空，再用上一条命令检查一次，确认等号后是空的双引号。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="sDepotDownloadFileFilter &quot;&quot;" FontFamily="Consolas" IsTextSelectionEnabled="True" TextWrapping="Wrap"/>
+                                    <TextBlock Text="在 Steam 控制台内逐条执行下面两条命令。把尖括号和里面的文字一起换成对应的 Manifest ID。等一条下载完成，再执行另一条。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="download_depot 236390 236394 &lt;程序 Manifest ID&gt;" FontFamily="Consolas" IsTextSelectionEnabled="True" TextWrapping="Wrap"/>
+                                    <TextBlock Text="download_depot 236390 236391 &lt;资源 Manifest ID&gt;" FontFamily="Consolas" IsTextSelectionEnabled="True" TextWrapping="Wrap"/>
+                                    <TextBlock Text="控制台显示 Depot download complete 时，记下提示里的实际保存路径。没有进度条时，可以在 Steam 下载页查看网络和磁盘活动。如果 Steam 明确拒绝下载该清单，可以改用已有的同版本客户端备份。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="手动下载期间保持本软件的任务暂停。等两份文件都下完，并按下一步复制到独立文件夹后，再继续软件中的自动下载任务。" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="3  合并到一个独立文件夹" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                    <TextBlock Text="在日常游戏安装目录以外新建一个文件夹。先复制 depot_236391 里面的文件，再复制 depot_236394 里面的文件，保留原有文件夹结构。遇到同名文件时，确认两份清单配对正确后，用程序仓里的文件覆盖。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="合并后，文件夹里应能找到 aces.exe 或 win64\aces.exe，并且能看到 content 文件夹。把文件夹路径记下来，下面会用到。" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="4  断网后播放录像" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                    <TextBlock Text="下载和复制完成后先断网。可以在本软件的“客户端”页点“导入已有客户端”，选刚合并的文件夹，再回录像列表选择这个旧客户端播放。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="也可以直接用命令播放。在资源管理器中打开旧版客户端根目录，在地址栏输入 cmd 并回车。把下面的示例换成你实际的程序位置和录像完整路径，保留路径两边的英文双引号。" TextWrapping="Wrap"/>
+                                    <TextBlock Text="&quot;.\win64\aces.exe&quot; -replay &quot;[录像文件的完整路径]&quot;" FontFamily="Consolas" IsTextSelectionEnabled="True" TextWrapping="Wrap"/>
+                                    <TextBlock Text="如果 aces.exe 就在根目录，用 &quot;.\aces.exe&quot;。旧客户端只用于离线回放，退出后再恢复网络。原帖实测恢复了旧录像播放，倒带和前后跳转未能使用。" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <HyperlinkButton Content="官方更新公告（PC 节含回放命令）" NavigateUri="https://warthunder.com/en/game/changelog/current/552" Padding="0,4"/>
+                                    <HyperlinkButton Content="小黑盒原文和演示图" NavigateUri="https://www.xiaoheihe.cn/app/bbs/link/fb4b71bee7e0" Padding="0,4"/>
+                                    <HyperlinkButton Content="知乎原文" NavigateUri="https://zhuanlan.zhihu.com/p/2025329213150963626" Padding="0,4"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Expander>
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="1  添加录像" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="在“wrpl录像文件”页点“添加录像”选择 .wrpl 文件，或点“添加文件夹”批量扫描。也可以把文件拖入列表。导入后查看录制版本、对局时间、地图和识别状态。" TextWrapping="Wrap"/>
+                            <TextBlock Text="录像保留在原位置，请保留原文件。“移出列表”会移除登记记录。搜索可输入文件名、地图或版号。选中一份录像可查看详情，列表有焦点时按 Esc 可取消选择。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                            <TextBlock Text="点“录制日期”选择开始、结束日期，再点“应用筛选”。可只选一端，选择相同日期可查看当天录像。日期范围包含首尾当天，并与搜索和状态筛选共同生效。限定日期后会隐藏时间未知的录像。“清除日期”仅取消日期限制，“清除筛选”重置全部条件。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                            <Button Content="添加录像" Click="GuideAddFiles" IsEnabled="{Binding IsIdle}" Style="{StaticResource AccentButtonStyle}"/>
+                        </StackPanel>
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="2  对照录像版号选择客户端" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="双击旧录像，或选中后点“选择客户端”，对照弹窗中的录制版号选择相同版本。已有旧客户端时，先到“客户端”页导入包含游戏程序和资源的完整目录，然后选择“用已安装客户端播放”。" TextWrapping="Wrap"/>
+                            <TextBlock Text="能使用公开最新版本客户端播放的.wrpl录像用公开最新版本客户端播放，旧客户端播放是无法使用倒带调节的，且可能存在播放效果不佳等问题" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="3  配置下载并选择安装位置" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="保持联网，打开并登录平时使用的 Steam。到“旧版客户端”页点击“开启 Steam 后台连接”，按弹窗说明完成首次配置。如提示重启 Steam，请从 Steam 菜单退出后重新打开，再检查连接。只选择 steam.exe 还需要完成后台连接配置。" TextWrapping="Wrap"/>
+                            <TextBlock Text="在设置的“客户端资料库”中点击“选择位置”，选一个空间充足的独立文件夹。程序会在其中为每个版本建立子目录。安装前如出现“设置 Steam 下载暂存位置”，核对目标磁盘后点击“设置并继续”。请把历史客户端放在日常游戏安装目录之外。" TextWrapping="Wrap"/>
+                            <TextBlock Text="当前客户端资料库" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding StorageRoot}" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                            <TextBlock Text="在“旧版客户端”页选好版本，确认安装位置后点“下载并安装”。下载过程中还需要一些空间。如果空间不足，可以换到另一个磁盘，或先腾出空间。" TextWrapping="Wrap"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="打开旧版客户端" Click="OpenLegacyClients" Style="{StaticResource AccentButtonStyle}"/>
+                                <Button Content="打开下载设置" Click="OpenSettings"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="4  查看下载、校验和安装进度" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="“下载任务”会依次显示检查可复用文件、复用本机文件、下载、校验和安装。检查与复用会读取本机磁盘，网络速度可能为零。" TextWrapping="Wrap"/>
+                            <TextBlock Text="进度条显示当前阶段。进入下一阶段时会重新计数。分批下载会显示批次编号和已完成批次比例，Steam 没有提供实时百分比的传输会显示动态进度条。较大文件的校验可能需要等待。" TextWrapping="Wrap"/>
+                            <TextBlock Text="每项任务提供“暂停”“继续”“删除”。暂停会在当前文件或 Steam 传输结束后生效，继续会核对并复用已有文件。删除会等待传输收尾，再清理任务专属文件、暂存、备份和恢复资料。出现错误时先按提示处理。" TextWrapping="Wrap"/>
+                            <TextBlock Text="等待任务显示“已准备就绪”后再播放。关闭软件会保存任务，重新打开后点击任务的“继续”核对并恢复。下载期间请保持 Steam 登录，并避免移动资料库或清理暂存目录。" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                            <Button Content="查看下载任务" Click="OpenDownloads"/>
+                        </StackPanel>
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="5  断网后播放旧录像" Style="{StaticResource SectionTitle}"/>
+                            <InfoBar IsOpen="True" IsClosable="False" Severity="Warning" Title="用旧客户端播放旧录像前，请先断网"
+                                     Message="旧客户端可能尝试联网。为稳妥起见，请先完成下载和校验，手动断开 Wi-Fi 或网线（使用有线连接的用户，也可以在“Windows 设置 > 网络和 Internet > 高级网络设置 > 网络适配器”中禁用以太网），再选择旧客户端并点“用此版本播放”。退出旧客户端后再恢复网络。"/>
+                            <TextBlock Text="优先选择与录像版号相同的客户端。跨补丁版本可以手动播放，能否正常播放以实际结果为准。" Style="{StaticResource Caption}"/>
+                            <TextBlock Text="返回录像列表，双击要看的录像，选择“用已安装客户端播放”和目标版本，确认已断网后点“用此版本播放”。录像由游戏客户端打开。退出旧客户端后，再恢复 Wi-Fi 或启用以太网。" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="常见问题" Style="{StaticResource SectionTitle}"/>
+                            <Expander Header="找不到录像对应的旧版本怎么办？" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                <TextBlock Text="到“旧版客户端”页，可以从这台电脑的 Steam 记录里找旧版本，并确认哪些能下载。如果还是找不到，可以添加你手头已有的旧版游戏。" TextWrapping="Wrap"/>
+                            </Expander>
+                            <Expander Header="Steam 连不上，或者下载一直没动怎么办？" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                <TextBlock Text="如果软件正在检查已有文件，先等一会儿。如果提示连不上，先看看网络是否正常，再从 Steam 左上角菜单点“退出”。等 Steam 完全关掉后重新打开，回到“下载任务”点“继续”。已经下好、还能用的文件会保留。" TextWrapping="Wrap"/>
+                            </Expander>
+                            <Expander Header="旧版游戏下载好了，为什么录像还是打不开？" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                <TextBlock Text="先确认录像文件还在，再试试用录制时的同一个游戏版本。如果还是打不开，可以到“客户端”页检查游戏文件，看看缺了什么。用旧版游戏播放前记得断网。" TextWrapping="Wrap"/>
+                            </Expander>
+                            <Expander Header="怎么删除下载任务、腾出空间？" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                <TextBlock Text="在“下载任务”里点“删除”。先看清楚提示里会删哪些文件夹，把想留的录像、截图和设置另存到别处，再确认。软件提示没删干净时，可以查看还剩哪些文件，再试一次。" TextWrapping="Wrap"/>
+                            </Expander>
+                        </StackPanel>
+                        <Button Content="返回录像列表" Click="OpenLibrary"/>
+                        <Button Content="查看使用须知" Click="ShowUsageNotice"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>

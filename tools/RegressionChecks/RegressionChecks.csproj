@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <CheckSuite Condition="'$(CheckSuite)' == ''">TaskDeleteChecks</CheckSuite>
+    <RegressionAppDirectory Condition="'$(RegressionAppDirectory)' == ''">../../dist/Modern</RegressionAppDirectory>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <SelfContained>true</SelfContained>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>WTReplay.Regression.$(CheckSuite)</AssemblyName>
+    <OutputPath>bin/$(CheckSuite)/$(Configuration)/</OutputPath>
+    <IntermediateOutputPath>obj/$(CheckSuite)/$(Configuration)/$(TargetFramework)/</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CheckSuite).cs" />
+    <Compile Include="../../app/WTReplay.Desktop/UsageNotice.cs" Link="UsageNotice.cs" Condition="'$(CheckSuite)' == 'NoticeChecks'" />
+    <ProjectReference Include="../../app/WTReplay.Infrastructure/WTReplay.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(CheckSuite)' != 'NoticeChecks' and '$(CheckSuite)' != 'IdleWorker'">
+    <Reference Include="WTReplay.Desktop">
+      <HintPath>$(RegressionAppDirectory)/WTReplay.Desktop.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WinUI">
+      <HintPath>$(RegressionAppDirectory)/Microsoft.WinUI.dll</HintPath>
+    </Reference>
+    <Reference Include="WinRT.Runtime">
+      <HintPath>$(RegressionAppDirectory)/WinRT.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="CommunityToolkit.Mvvm">
+      <HintPath>$(RegressionAppDirectory)/CommunityToolkit.Mvvm.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,1595 @@
+{
+  "schemaVersion": 1,
+  "candidates": [
+    {
+      "buildId": "20798712",
+      "recordedOn": "2025-11-18",
+      "programManifest": "586260887273762966",
+      "resourceManifest": "5300582699508696124",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.31",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "20840276",
+      "recordedOn": "2025-11-18",
+      "programManifest": "738857474883592016",
+      "resourceManifest": "1589676754943098988",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.36",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "20855074",
+      "recordedOn": "2025-11-19",
+      "programManifest": "7814561877651153552",
+      "resourceManifest": "6830395518092252847",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.40",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "20874641",
+      "recordedOn": "2025-11-20",
+      "programManifest": "4518077851476352583",
+      "resourceManifest": "4571810899167627594",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.41",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "20901911",
+      "recordedOn": "2025-11-22",
+      "programManifest": "2705153822147070141",
+      "resourceManifest": "6656515319175593719",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.46",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "20931607",
+      "recordedOn": "2025-11-25",
+      "programManifest": "2794402866409222468",
+      "resourceManifest": "2310525231556197171",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.49",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "20946136",
+      "recordedOn": "2025-11-26",
+      "programManifest": "2794402866409222468",
+      "resourceManifest": "7311322277302679823",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.50",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "20965085",
+      "recordedOn": "2025-11-27",
+      "programManifest": "3166099208811620203",
+      "resourceManifest": "8070216786506902854",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.52",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "20976030",
+      "recordedOn": "2025-11-28",
+      "programManifest": "1040781638347206209",
+      "resourceManifest": "1467718967066571061",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.53",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21004276",
+      "recordedOn": "2025-12-01",
+      "programManifest": "3792422263468852450",
+      "resourceManifest": "2307034235828804671",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.57",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21019595",
+      "recordedOn": "2025-12-02",
+      "programManifest": "8454824887229371457",
+      "resourceManifest": "5861148407848854925",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.59",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21035620",
+      "recordedOn": "2025-12-03",
+      "programManifest": "8915213505707378503",
+      "resourceManifest": "5803645201850566422",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.60",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21065766",
+      "recordedOn": "2025-12-05",
+      "programManifest": "624966901258467543",
+      "resourceManifest": "2633261259362418449",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.64",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21096270",
+      "recordedOn": "2025-12-08",
+      "programManifest": "2166939827169836704",
+      "resourceManifest": "2926597979485716478",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.51.0.65",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21205441",
+      "recordedOn": "2025-12-16",
+      "programManifest": "975951586397229267",
+      "resourceManifest": "7693604388052873613",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.7",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21213543",
+      "recordedOn": "2025-12-17",
+      "programManifest": "6784303632192349629",
+      "resourceManifest": "5352009247463091970",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.9",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21226068",
+      "recordedOn": "2025-12-18",
+      "programManifest": "1963497475928795840",
+      "resourceManifest": "4522836910095407943",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.12",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21237745",
+      "recordedOn": "2025-12-18",
+      "programManifest": "889084426594925664",
+      "resourceManifest": "5213514457352606765",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.17",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21253722",
+      "recordedOn": "2025-12-19",
+      "programManifest": "1542587324509709483",
+      "resourceManifest": "5925026648051515327",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.19",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21280971",
+      "recordedOn": "2025-12-22",
+      "programManifest": "3599431760114323619",
+      "resourceManifest": "2825790606237695782",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.23",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21293435",
+      "recordedOn": "2025-12-23",
+      "programManifest": "4907373961122352029",
+      "resourceManifest": "4467344591085724593",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.26",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21303127",
+      "recordedOn": "2025-12-24",
+      "programManifest": "6941968799467456705",
+      "resourceManifest": "9131311112807923104",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.33",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21305361",
+      "recordedOn": "2025-12-24",
+      "programManifest": "6897242397885337798",
+      "resourceManifest": "5881153215035488395",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.36",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21311422",
+      "recordedOn": "2025-12-26",
+      "programManifest": "319248608183060459",
+      "resourceManifest": "1372835037529194215",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.37",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21317370",
+      "recordedOn": "2025-12-26",
+      "programManifest": "3943925984860938794",
+      "resourceManifest": "3760400508383677316",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.40",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21318126",
+      "recordedOn": "2025-12-26",
+      "programManifest": "3943925984860938794",
+      "resourceManifest": "8821188310778604694",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.41",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21322810",
+      "recordedOn": "2025-12-27",
+      "programManifest": "2117252128879789828",
+      "resourceManifest": "8993648880144243669",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.42",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21491733",
+      "recordedOn": "2026-01-14",
+      "programManifest": "746098221379033293",
+      "resourceManifest": "2017248731220399304",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.52",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21566237",
+      "recordedOn": "2026-01-21",
+      "programManifest": "8187374494901666361",
+      "resourceManifest": "4787608194021041886",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.56",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21582007",
+      "recordedOn": "2026-01-22",
+      "programManifest": "1356874523490113432",
+      "resourceManifest": "5994469050101956037",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.58",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21717318",
+      "recordedOn": "2026-01-31",
+      "programManifest": "7212913729275436992",
+      "resourceManifest": "8000796878636888461",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.70",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "21918313",
+      "recordedOn": "2026-02-13",
+      "programManifest": "5609023880861904241",
+      "resourceManifest": "492392608721351762",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.87",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22001231",
+      "recordedOn": "2026-02-25",
+      "programManifest": "3241733994840572",
+      "resourceManifest": "5734827098767086156",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.97",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22088461",
+      "recordedOn": "2026-02-25",
+      "programManifest": "4417299215763214838",
+      "resourceManifest": "4996580833790254769",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.103",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22110251",
+      "recordedOn": "2026-02-27",
+      "programManifest": "1628882792832480751",
+      "resourceManifest": "2839874928719718008",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.106",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22138975",
+      "recordedOn": "2026-02-28",
+      "programManifest": "215344717950417146",
+      "resourceManifest": "1420931018422198661",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.109",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22208551",
+      "recordedOn": "2026-03-05",
+      "programManifest": "4613191981854209266",
+      "resourceManifest": "2386108153642335092",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.112",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22228221",
+      "recordedOn": "2026-03-06",
+      "programManifest": "6155754076492353369",
+      "resourceManifest": "8666836973088256358",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.119",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22275853",
+      "recordedOn": "2026-03-10",
+      "programManifest": "5560906602442445513",
+      "resourceManifest": "7637903336160365276",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.121",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22295921",
+      "recordedOn": "2026-03-11",
+      "programManifest": "7484298158907330937",
+      "resourceManifest": "6660964532877762952",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.122",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22377588",
+      "recordedOn": "2026-03-17",
+      "programManifest": "2547453459273540520",
+      "resourceManifest": "1106979323998737797",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.125",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22381186",
+      "recordedOn": "2026-03-18",
+      "programManifest": "3386819187045445653",
+      "resourceManifest": "3009858162422058618",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.53.0.128",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22394242",
+      "recordedOn": "2026-03-18",
+      "programManifest": "3834252786566725594",
+      "resourceManifest": "870115616440575805",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.7",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22397601",
+      "recordedOn": "2026-03-18",
+      "programManifest": "3834252786566725594",
+      "resourceManifest": "8018765664480326472",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.9",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22405292",
+      "recordedOn": "2026-03-19",
+      "programManifest": "633959362994946377",
+      "resourceManifest": "135114310202274064",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.13",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22422040",
+      "recordedOn": "2026-03-20",
+      "programManifest": "154781373845346807",
+      "resourceManifest": "6737801019903452296",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.19",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22440339",
+      "recordedOn": "2026-03-21",
+      "programManifest": "3309254091893539060",
+      "resourceManifest": "7970788207972832309",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.27",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22496387",
+      "recordedOn": "2026-03-25",
+      "programManifest": "328947931325583470",
+      "resourceManifest": "2375023775495707305",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.33",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22512508",
+      "recordedOn": "2026-03-26",
+      "programManifest": "4651644693674656710",
+      "resourceManifest": "3343976471435257417",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.35",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22523093",
+      "recordedOn": "2026-03-27",
+      "programManifest": "241347630656311420",
+      "resourceManifest": "854642515575501090",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.38",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22541141",
+      "recordedOn": "2026-03-28",
+      "programManifest": "2081787652081087576",
+      "resourceManifest": "5751719733166084807",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.40",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22570494",
+      "recordedOn": "2026-03-31",
+      "programManifest": "4061907651119844471",
+      "resourceManifest": "3673026714674542712",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.0.44",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22601266",
+      "recordedOn": "2026-04-01",
+      "programManifest": "526182721192394178",
+      "resourceManifest": "8395641598861132646",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.18",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22609831",
+      "recordedOn": "2026-04-02",
+      "programManifest": "7804315342651469145",
+      "resourceManifest": "3644215654056668444",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.22",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22661581",
+      "recordedOn": "2026-04-06",
+      "programManifest": "3764971497734914449",
+      "resourceManifest": "6318661263445970317",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.34",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22665877",
+      "recordedOn": "2026-04-07",
+      "programManifest": "133922604042628922",
+      "resourceManifest": "572098045110302300",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.36",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22677069",
+      "recordedOn": "2026-04-07",
+      "programManifest": "5135157204962025269",
+      "resourceManifest": "6189457483846568327",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.39",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22707506",
+      "recordedOn": "2026-04-09",
+      "programManifest": "1301604942159383208",
+      "resourceManifest": "2565195971928822829",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.46",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22711637",
+      "recordedOn": "2026-04-10",
+      "programManifest": "1782588764380187296",
+      "resourceManifest": "7322597738153977513",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.47",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22727512",
+      "recordedOn": "2026-04-10",
+      "programManifest": "2366525001912872511",
+      "resourceManifest": "5958573668785317999",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.49",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22764004",
+      "recordedOn": "2026-04-13",
+      "programManifest": "6063829014970134296",
+      "resourceManifest": "9169722182275652092",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.54",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22778756",
+      "recordedOn": "2026-04-14",
+      "programManifest": "5558319020499973176",
+      "resourceManifest": "775879932698566889",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.56",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22816805",
+      "recordedOn": "2026-04-16",
+      "programManifest": "3222033683535281267",
+      "resourceManifest": "3997821908633143270",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.61",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22883023",
+      "recordedOn": "2026-04-21",
+      "programManifest": "9082300801764730819",
+      "resourceManifest": "5206262400578892076",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.74",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22900085",
+      "recordedOn": "2026-04-22",
+      "programManifest": "3464645842324981089",
+      "resourceManifest": "247368763520832388",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.75",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22935733",
+      "recordedOn": "2026-04-24",
+      "programManifest": "3552694959061346194",
+      "resourceManifest": "5068752241222605960",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.80",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "22987448",
+      "recordedOn": "2026-04-28",
+      "programManifest": "927131368900142048",
+      "resourceManifest": "459551929240160832",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.84",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23006859",
+      "recordedOn": "2026-04-29",
+      "programManifest": "5499319820553047692",
+      "resourceManifest": "3705256019945670318",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.88",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23073648",
+      "recordedOn": "2026-05-04",
+      "programManifest": "1541891152525557450",
+      "resourceManifest": "6887639344416334924",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.92",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23090235",
+      "recordedOn": "2026-05-05",
+      "programManifest": "4498456054371037275",
+      "resourceManifest": "17874238700855473",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.98",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23108714",
+      "recordedOn": "2026-05-06",
+      "programManifest": "4498456054371037275",
+      "resourceManifest": "7534412406054428341",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.100",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23129138",
+      "recordedOn": "2026-05-08",
+      "programManifest": "1811405690890165521",
+      "resourceManifest": "1817342917588861957",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.102",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23210795",
+      "recordedOn": "2026-05-13",
+      "programManifest": "2340288427939479041",
+      "resourceManifest": "1638005573692179671",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.106",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23215881",
+      "recordedOn": "2026-05-14",
+      "programManifest": "2345345498921546384",
+      "resourceManifest": "3467946683984975008",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.107",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23229502",
+      "recordedOn": "2026-05-14",
+      "programManifest": "924435268993237502",
+      "resourceManifest": "3715260724347404176",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.108",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23235720",
+      "recordedOn": "2026-05-14",
+      "programManifest": "5618606644601218664",
+      "resourceManifest": "8112302307568731520",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.110",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23247117",
+      "recordedOn": "2026-05-15",
+      "programManifest": "43873356976612705",
+      "resourceManifest": "5124600316800965961",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.112",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23304578",
+      "recordedOn": "2026-05-19",
+      "programManifest": "4666320710353751962",
+      "resourceManifest": "7159580347935270598",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.114",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23319622",
+      "recordedOn": "2026-05-21",
+      "programManifest": "2705549169208822715",
+      "resourceManifest": "335962933839270082",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.119",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23337937",
+      "recordedOn": "2026-05-21",
+      "programManifest": "5809205541126044620",
+      "resourceManifest": "5118525948481695411",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.120",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23342889",
+      "recordedOn": "2026-05-21",
+      "programManifest": "568450294837796296",
+      "resourceManifest": "6724441185871445176",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.122",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23392557",
+      "recordedOn": "2026-05-25",
+      "programManifest": "8643986200585034064",
+      "resourceManifest": "8461528741053453845",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.127",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23411372",
+      "recordedOn": "2026-05-26",
+      "programManifest": "8012191993584072208",
+      "resourceManifest": "5208020225680579835",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.131",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23430523",
+      "recordedOn": "2026-05-28",
+      "programManifest": "812899274516635349",
+      "resourceManifest": "345681329053023507",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.132",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23457517",
+      "recordedOn": "2026-05-29",
+      "programManifest": "6445745288805254942",
+      "resourceManifest": "3631598751117952912",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.136",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23472113",
+      "recordedOn": "2026-05-29",
+      "programManifest": "2937968261350504019",
+      "resourceManifest": "4738992602094417838",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.137",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23549602",
+      "recordedOn": "2026-06-04",
+      "programManifest": "5991383405395198074",
+      "resourceManifest": "6542054805687207008",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.144",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23567801",
+      "recordedOn": "2026-06-04",
+      "programManifest": "6630744096535500932",
+      "resourceManifest": "7228615357322978797",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.145",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23579803",
+      "recordedOn": "2026-06-05",
+      "programManifest": "2653877253326402699",
+      "resourceManifest": "7273603613487674300",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.150",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23583875",
+      "recordedOn": "2026-06-06",
+      "programManifest": "2653877253326402699",
+      "resourceManifest": "6777892404546179806",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.152",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23640031",
+      "recordedOn": "2026-06-09",
+      "programManifest": "8306189446491980557",
+      "resourceManifest": "7911236625705224055",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.157",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23662725",
+      "recordedOn": "2026-06-12",
+      "programManifest": "6888179935233811213",
+      "resourceManifest": "127577846628064414",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.159",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23757479",
+      "recordedOn": "2026-06-16",
+      "programManifest": "8835733510133272825",
+      "resourceManifest": "450630370081393540",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.162",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23782915",
+      "recordedOn": "2026-06-17",
+      "programManifest": "4769985294138954661",
+      "resourceManifest": "2664399304588107969",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.165",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23802304",
+      "recordedOn": "2026-06-18",
+      "programManifest": "3471487043685179467",
+      "resourceManifest": "287949780190700581",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.166",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23869081",
+      "recordedOn": "2026-06-23",
+      "programManifest": "6251659216840639517",
+      "resourceManifest": "1400654410798200641",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.55.1.169",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23889292",
+      "recordedOn": "2026-06-24",
+      "programManifest": "8351809522751543207",
+      "resourceManifest": "9179423853004566951",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.0.8",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23889939",
+      "recordedOn": "2026-06-24",
+      "programManifest": "8351809522751543207",
+      "resourceManifest": "3942042345422879935",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.0.8",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23899666",
+      "recordedOn": "2026-06-25",
+      "programManifest": "8525547880450768410",
+      "resourceManifest": "1153285551420503997",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.0.10",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "23915009",
+      "recordedOn": "2026-06-25",
+      "programManifest": "6638782179546335567",
+      "resourceManifest": "8673937045719474334",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.0.16",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "24240158",
+      "recordedOn": "2026-07-20",
+      "programManifest": "4280700416303716851",
+      "resourceManifest": "1030491762550458974",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.29",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "24368993",
+      "recordedOn": "2026-07-24",
+      "programManifest": "1966652835179507000",
+      "resourceManifest": "1227373603023442613",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.48",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "24406532",
+      "recordedOn": "2026-07-27",
+      "programManifest": "1077170151219274178",
+      "resourceManifest": "9179994132472885732",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.49",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "24426578",
+      "recordedOn": "2026-07-28",
+      "programManifest": "8814054306849780597",
+      "resourceManifest": "2222757473077303084",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.50",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "24467482",
+      "recordedOn": "2026-07-30",
+      "programManifest": "2751695974284992393",
+      "resourceManifest": "5486606341930656072",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.58",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "24477868",
+      "recordedOn": "2026-07-31",
+      "programManifest": "4226691442062766993",
+      "resourceManifest": "768750105903006783",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.60",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "24985674",
+      "recordedOn": "2026-08-30",
+      "programManifest": "6279609429808031176",
+      "resourceManifest": "1935723413471369276",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.115",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25032663",
+      "recordedOn": "2026-08-31",
+      "programManifest": "7376486312951588453",
+      "resourceManifest": "7475248235040210815",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.122",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25055898",
+      "recordedOn": "2026-09-01",
+      "programManifest": "1979718592971703034",
+      "resourceManifest": "5697453767570914306",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.126",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25095787",
+      "recordedOn": "2026-09-03",
+      "programManifest": "325245577546057422",
+      "resourceManifest": "817244800868288280",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.130",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25103010",
+      "recordedOn": "2026-09-03",
+      "programManifest": "3193114776124974640",
+      "resourceManifest": "6483072792287862823",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.132",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25187787",
+      "recordedOn": "2026-09-10",
+      "programManifest": "7442894139623456290",
+      "resourceManifest": "7163660531746138680",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.135",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25252947",
+      "recordedOn": "2026-09-11",
+      "programManifest": "5324722467240807424",
+      "resourceManifest": "717615091149776504",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.137",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25297676",
+      "recordedOn": "2026-09-14",
+      "programManifest": "5644003573078999040",
+      "resourceManifest": "9211997627711120405",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.57.1.140",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25368401",
+      "recordedOn": "2026-09-18",
+      "programManifest": "287069342302869059",
+      "resourceManifest": "587299675427829760",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.11",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25385290",
+      "recordedOn": "2026-09-18",
+      "programManifest": "8608892083808415521",
+      "resourceManifest": "8329156987179568259",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.12",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25391798",
+      "recordedOn": "2026-09-19",
+      "programManifest": "4060612900596731260",
+      "resourceManifest": "3592340598849289217",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.13",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25451965",
+      "recordedOn": "2026-09-22",
+      "programManifest": "1619560127148312432",
+      "resourceManifest": "5671196101466270060",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.22",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25481482",
+      "recordedOn": "2026-09-23",
+      "programManifest": "106738407513823257",
+      "resourceManifest": "9018807189106937904",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.28",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25658786",
+      "recordedOn": "2026-10-03",
+      "programManifest": "5846817352189065914",
+      "resourceManifest": "6487225060910101420",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.44",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25771265",
+      "recordedOn": "2026-10-08",
+      "programManifest": "8775968037527767784",
+      "resourceManifest": "6100364268527909613",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.54",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25802948",
+      "recordedOn": "2026-10-09",
+      "programManifest": "1503600245087379077",
+      "resourceManifest": "5248353283174841118",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.59",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25878789",
+      "recordedOn": "2026-10-13",
+      "programManifest": "1356497092236261935",
+      "resourceManifest": "3371739653108637148",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.62",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25908642",
+      "recordedOn": "2026-10-13",
+      "programManifest": "2054999352253441110",
+      "resourceManifest": "4937921406959853166",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.65",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25962665",
+      "recordedOn": "2026-10-16",
+      "programManifest": "1056947398587451429",
+      "resourceManifest": "7361370810251618492",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.70",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25980350",
+      "recordedOn": "2026-10-16",
+      "programManifest": "1391376348925582512",
+      "resourceManifest": "6534525771644340534",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.71",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25987620",
+      "recordedOn": "2026-10-16",
+      "programManifest": "5626280108296350179",
+      "resourceManifest": "5700757962769682953",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.72",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "25993440",
+      "recordedOn": "2026-10-19",
+      "programManifest": "626574481566383249",
+      "resourceManifest": "5430175999550268843",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.73",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26072183",
+      "recordedOn": "2026-10-20",
+      "programManifest": "8894929441108475805",
+      "resourceManifest": "1229720225979548873",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.75",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26099434",
+      "recordedOn": "2026-10-21",
+      "programManifest": "6954508134474011536",
+      "resourceManifest": "7371491197141844590",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.78",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26130752",
+      "recordedOn": "2026-10-22",
+      "programManifest": "2082704540497468376",
+      "resourceManifest": "5305340789116958765",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.80",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26158051",
+      "recordedOn": "2026-10-23",
+      "programManifest": "7474059378882974430",
+      "resourceManifest": "8621043577891758121",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.83",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26166099",
+      "recordedOn": "2026-10-24",
+      "programManifest": "444186442078958183",
+      "resourceManifest": "8675133900244270658",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.86",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26237412",
+      "recordedOn": "2026-10-27",
+      "programManifest": "3036404081943507126",
+      "resourceManifest": "5366486983737490845",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.87",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26267555",
+      "recordedOn": "2026-10-28",
+      "programManifest": "3017720319300293529",
+      "resourceManifest": "8032701688519392473",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.90",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26271587",
+      "recordedOn": "2026-10-30",
+      "programManifest": "166597797080956022",
+      "resourceManifest": "5343901135858269189",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.91",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26292308",
+      "recordedOn": "2026-10-30",
+      "programManifest": "3839604526498621503",
+      "resourceManifest": "7461589110099034279",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.92",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26377138",
+      "recordedOn": "2026-11-02",
+      "programManifest": "7393239228871922463",
+      "resourceManifest": "9155938584415272857",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.95",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26405937",
+      "recordedOn": "2026-11-04",
+      "programManifest": "3428952922977572984",
+      "resourceManifest": "3203346002916936881",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.96",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26451289",
+      "recordedOn": "2026-11-05",
+      "programManifest": "1254568476671347093",
+      "resourceManifest": "7803240444755462836",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.98",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26504030",
+      "recordedOn": "2026-11-07",
+      "programManifest": "678463046528336859",
+      "resourceManifest": "2614944674515475990",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.100",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26541662",
+      "recordedOn": "2026-11-10",
+      "programManifest": "3316155000204046163",
+      "resourceManifest": "2614944674515475990",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.59.0.100",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26586708",
+      "recordedOn": "2026-11-12",
+      "programManifest": "4903466013730610114",
+      "resourceManifest": "513382609417652986",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.9",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26599741",
+      "recordedOn": "2026-11-12",
+      "programManifest": "4567330055366881724",
+      "resourceManifest": "468496507152953742",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.11",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26618771",
+      "recordedOn": "2026-11-13",
+      "programManifest": "3479668054732381707",
+      "resourceManifest": "5205609113914632774",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.13",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26642060",
+      "recordedOn": "2026-11-13",
+      "programManifest": "958241843669901009",
+      "resourceManifest": "1741473296825439025",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.16",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26645180",
+      "recordedOn": "2026-11-14",
+      "programManifest": "3803707214152493687",
+      "resourceManifest": "2399792843388606621",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.17",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26710218",
+      "recordedOn": "2026-11-17",
+      "programManifest": "5274264387129982982",
+      "resourceManifest": "1897840980584208513",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.17",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26725313",
+      "recordedOn": "2026-11-17",
+      "programManifest": "8637268408239621467",
+      "resourceManifest": "4243247180035670134",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.24",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26750495",
+      "recordedOn": "2026-11-18",
+      "programManifest": "7865886590638878832",
+      "resourceManifest": "1894990942109361611",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.25",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26757690",
+      "recordedOn": "2026-11-18",
+      "programManifest": "7402198281562493055",
+      "resourceManifest": "6946072521036591303",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.26",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26806980",
+      "recordedOn": "2026-11-20",
+      "programManifest": "4869537797703191153",
+      "resourceManifest": "1292793806612715241",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.33",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26831635",
+      "recordedOn": "2026-11-22",
+      "programManifest": "5294577049824420418",
+      "resourceManifest": "1208268888926462431",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.37",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26920635",
+      "recordedOn": "2026-11-26",
+      "programManifest": "829721849704539096",
+      "resourceManifest": "5825290417751953963",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.42",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "26942825",
+      "recordedOn": "2026-11-27",
+      "programManifest": "7255466551770940377",
+      "resourceManifest": "4647724560126899178",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.44",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "27053674",
+      "recordedOn": "2026-12-01",
+      "programManifest": "8007090946143613568",
+      "resourceManifest": "2222871115230441415",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.55",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "27081516",
+      "recordedOn": "2026-12-03",
+      "programManifest": "6313857190996918540",
+      "resourceManifest": "3493921342052848886",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.58",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "27115090",
+      "recordedOn": "2026-12-04",
+      "programManifest": "8336662429473217377",
+      "resourceManifest": "2885929967714230951",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.60",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    },
+    {
+      "buildId": "27137633",
+      "recordedOn": "2026-12-04",
+      "programManifest": "7400372129060695489",
+      "resourceManifest": "960211946172471664",
+      "sourceEvidence": "Steam 历史构建记录",
+      "gameVersion": "2.61.0.64",
+      "status": "Verified",
+      "detail": "已核对历史文件清单与游戏版号。"
+    }
+  ]
+}

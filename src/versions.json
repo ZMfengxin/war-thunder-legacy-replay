@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "versions": [
+    {
+      "gameVersion": "2.57.1.126",
+      "steamRecordedOn": "2026-09-01",
+      "buildId": "25055898",
+      "programManifestId": "1979718592971703034",
+      "resourceManifestId": "5697453767570914306",
+      "playbackStatus": "已核对 Steam 构建，请自行确认录像播放兼容性。",
+      "estimatedFullDiskGiB": 86.03,
+      "estimatedFullDownloadGiB": 83.3
+    },
+    {
+      "gameVersion": "2.61.0.37",
+      "steamRecordedOn": "2026-11-22",
+      "buildId": "26831635",
+      "programManifestId": "5294577049824420418",
+      "resourceManifestId": "1208268888926462431",
+      "playbackStatus": "已核对构建，兼容性未验证"
+    },
+    {
+      "gameVersion": "2.59.0.92",
+      "steamRecordedOn": "2026-10-30",
+      "buildId": "26292308",
+      "programManifestId": "3839604526498621503",
+      "resourceManifestId": "7461589110099034279",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.59.0.96",
+      "steamRecordedOn": "2026-11-04",
+      "buildId": "26405937",
+      "programManifestId": "3428952922977572984",
+      "resourceManifestId": "3203346002916936881",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.59.0.98",
+      "steamRecordedOn": "2026-11-05",
+      "buildId": "26451289",
+      "programManifestId": "1254568476671347093",
+      "resourceManifestId": "7803240444755462836",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.61.0.9",
+      "steamRecordedOn": "2026-11-12",
+      "buildId": "26586708",
+      "programManifestId": "4903466013730610114",
+      "resourceManifestId": "513382609417652986",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.61.0.16",
+      "steamRecordedOn": "2026-11-13",
+      "buildId": "26642060",
+      "programManifestId": "958241843669901009",
+      "resourceManifestId": "1741473296825439025",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.61.0.17",
+      "steamRecordedOn": "2026-11-14",
+      "buildId": "26645180",
+      "programManifestId": "3803707214152493687",
+      "resourceManifestId": "2399792843388606621",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.61.0.24",
+      "steamRecordedOn": "2026-11-17",
+      "buildId": "26725313",
+      "programManifestId": "8637268408239621467",
+      "resourceManifestId": "4243247180035670134",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.61.0.25",
+      "steamRecordedOn": "2026-11-18",
+      "buildId": "26750495",
+      "programManifestId": "7865886590638878832",
+      "resourceManifestId": "1894990942109361611",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.61.0.33",
+      "steamRecordedOn": "2026-11-20",
+      "buildId": "26806980",
+      "programManifestId": "4869537797703191153",
+      "resourceManifestId": "1292793806612715241",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.61.0.42",
+      "steamRecordedOn": "2026-11-26",
+      "buildId": "26920635",
+      "programManifestId": "829721849704539096",
+      "resourceManifestId": "5825290417751953963",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.61.0.44",
+      "steamRecordedOn": "2026-11-27",
+      "buildId": "26942825",
+      "programManifestId": "7255466551770940377",
+      "resourceManifestId": "4647724560126899178",
+      "playbackStatus": "已核对构建，尚未实播"
+    },
+    {
+      "gameVersion": "2.61.0.55",
+      "steamRecordedOn": "2026-12-01",
+      "buildId": "27053674",
+      "programManifestId": "8007090946143613568",
+      "resourceManifestId": "2222871115230441415",
+      "playbackStatus": "已核对构建，历史录像播放兼容性尚未验证"
+    }
+  ],
+  "verifiedAlternates": []
+}

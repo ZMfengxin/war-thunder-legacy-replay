@@ -1,0 +1,46 @@
+<ContentDialog
+    x:Class="WTReplay.Desktop.ReplayClientDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="选择客户端" CloseButtonText="取消" DefaultButton="Close" IsPrimaryButtonEnabled="False">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="12">
+            <StackPanel Spacing="3">
+                <TextBlock x:Name="ReplayName" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="RecordingInfo" TextWrapping="Wrap" FontSize="12"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </StackPanel>
+            <TextBlock Text="{Binding CurrentVersionSummary}" TextWrapping="Wrap" FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <TextBlock x:Name="CoverageNote" TextWrapping="Wrap" IsTextSelectionEnabled="True"
+                       Foreground="{ThemeResource SystemFillColorCautionBrush}" Visibility="Collapsed"/>
+            <ComboBox x:Name="ModePicker" Header="操作" HorizontalAlignment="Stretch"
+                      SelectionChanged="ModeChanged">
+                <ComboBoxItem x:Name="PlayMode" Content="用已安装客户端播放"/>
+                <ComboBoxItem Content="安装历史客户端"/>
+            </ComboBox>
+            <ComboBox x:Name="ClientPicker" Header="客户端版本" HorizontalAlignment="Stretch"
+                      PlaceholderText="请选择版本" MaxDropDownHeight="272"
+                      SelectionChanged="ClientChanged">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Label}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Detail}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock x:Name="ChoiceDetail" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+            <InfoBar x:Name="OfflineReminder" IsOpen="True" IsClosable="False" Severity="Warning"
+                     Title="播放旧录像前请先断网"
+                     Message="请先完成下载和校验，手动断开 Wi-Fi 或网线，再点“用此版本播放”，以防旧客户端联网。退出旧客户端后再恢复网络。"/>
+            <CheckBox x:Name="OfflineConfirmed" Checked="OfflineConfirmationChanged" Unchecked="OfflineConfirmationChanged">
+                <TextBlock Text="我已断开网络，退出旧客户端后再恢复" TextWrapping="Wrap"/>
+            </CheckBox>
+            <TextBlock Text="版本日期取自索引收录的 Steam 更新记录。" TextWrapping="Wrap"
+                       FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

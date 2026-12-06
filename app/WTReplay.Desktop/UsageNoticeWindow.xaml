@@ -1,0 +1,31 @@
+<Window
+    x:Class="WTReplay.Desktop.UsageNoticeWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="War Thunder Legacy Replay">
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Padding="28,20" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="使用须知" Style="{StaticResource PageTitle}" AutomationProperties.HeadingLevel="Level1"/>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <TextBlock x:Name="NoticeText" TextWrapping="Wrap" IsTextSelectionEnabled="True" LineHeight="25"/>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Spacing="10">
+            <InfoBar x:Name="SaveError" IsOpen="False" IsClosable="False" Severity="Error"
+                     Message="无法保存同意记录。请确认软件所在文件夹可写，再试一次。"/>
+            <CheckBox x:Name="Agreement" Checked="AgreementChanged" Unchecked="AgreementChanged">
+                <TextBlock Text="我已阅读并同意以上使用须知" TextWrapping="Wrap"/>
+            </CheckBox>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button Content="不同意并退出" Click="Decline"/>
+                <Button x:Name="AcceptButton" Content="同意并进入" Click="Accept" IsEnabled="False"
+                        Style="{StaticResource AccentButtonStyle}"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
