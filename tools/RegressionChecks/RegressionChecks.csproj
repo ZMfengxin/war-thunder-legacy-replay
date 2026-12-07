@@ -19,6 +19,7 @@
     <Compile Include="../../app/WTReplay.Desktop/UsageNotice.cs" Link="UsageNotice.cs" Condition="'$(CheckSuite)' == 'NoticeChecks'" />
     <EmbeddedResource Include="../../licenses/Windows-App-SDK.txt" LogicalName="WindowsAppSdkTerms.txt" Condition="'$(CheckSuite)' == 'NoticeChecks'" />
     <EmbeddedResource Include="../../licenses/Dotnet-Windows-Library.txt" LogicalName="DotnetLibraryTerms.txt" Condition="'$(CheckSuite)' == 'NoticeChecks'" />
+    <EmbeddedResource Include="../../licenses/Windows-SDK.txt" LogicalName="WindowsSdkTerms.txt" Condition="'$(CheckSuite)' == 'NoticeChecks'" />
     <ProjectReference Include="../../app/WTReplay.Infrastructure/WTReplay.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(CheckSuite)' != 'NoticeChecks' and '$(CheckSuite)' != 'IdleWorker'">

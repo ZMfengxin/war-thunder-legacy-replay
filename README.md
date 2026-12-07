@@ -23,10 +23,11 @@
 推荐使用 **Windows 11 x64**。
 
 1. 在 [Releases](https://github.com/ZMfengxin/war-thunder-legacy-replay/releases) 下载名称带 `win-x64.zip` 的压缩包，并全部解压到可写入的文件夹。
-2. 首次使用时，双击 `Setup-Windows-SDK.cmd`，阅读提示后输入 `Y`，联网完成运行文件准备。
-3. 打开 `WTReplay.Desktop.exe`，阅读并同意使用须知。
-4. 添加录像，查看录制版本，然后选择已有客户端，或下载需要的历史版本。
-5. 播放旧录像前，按软件「引导」中的步骤先断网，再启动播放。
+2. 打开解压目录中的 `WTReplay.Desktop.exe`，阅读并同意使用须知。
+3. 添加录像，查看录制版本，然后选择已有客户端，或下载需要的历史版本。
+4. 播放旧录像前，按软件「引导」中的步骤先断网，再启动播放。
+
+从 **v1.0.2** 起，Windows 包已附带程序所需的运行文件，解压即可启动，无需另装 .NET、Windows App Runtime 或执行联网补齐脚本。请完整解压并保留程序旁的 DLL 和资源文件。
 
 下载历史客户端需要先登录桌面 Steam。软件使用当前 Steam 会话，不要求你在本工具中输入 Steam 密码。
 

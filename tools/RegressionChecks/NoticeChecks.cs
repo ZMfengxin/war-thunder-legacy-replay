@@ -28,6 +28,8 @@ namespace WTReplay.Desktop
                 && text.Contains("BINDING ARBITRATION AND CLASS ACTION WAIVER", StringComparison.Ordinal), "the Windows App SDK terms accompany the acceptance text");
             Require(text.Contains("MICROSOFT .NET LIBRARY", StringComparison.Ordinal)
                 && text.Contains("ADDITIONAL LICENSING REQUIREMENTS", StringComparison.Ordinal), "the .NET Library terms accompany the acceptance text");
+            Require(text.Contains("MICROSOFT WINDOWS SOFTWARE DEVELOPMENT KIT (SDK)", StringComparison.Ordinal)
+                && text.Contains("Distributable Code", StringComparison.Ordinal), "the bundled Windows SDK terms accompany the acceptance text");
             Require(!UsageNotice.HasAcceptedCurrentVersion(), "first launch needs consent");
             Require(!UsageNotice.IsAccepted("1", version, text), "the older version-only record requires confirmation");
             Require(UsageNotice.IsAccepted(recorded, version, text), "the current content keeps its consent");

@@ -77,7 +77,7 @@ try {
         throw "Desktop publish failed with exit code $LASTEXITCODE."
     }
 
-    foreach ($requiredFile in @('WTReplay.Desktop.exe', 'WTReplay.Desktop.pri', 'coreclr.dll', 'Microsoft.UI.Xaml.dll', 'e_sqlite3.dll', 'versions.json', 'LICENSE')) {
+    foreach ($requiredFile in @('WTReplay.Desktop.exe', 'WTReplay.Desktop.pri', 'coreclr.dll', 'Microsoft.UI.Xaml.dll', 'Microsoft.Windows.SDK.NET.dll', 'WinRT.Runtime.dll', 'e_sqlite3.dll', 'versions.json', 'LICENSE')) {
         if (-not (Test-Path -LiteralPath (Join-Path $stagedApp $requiredFile) -PathType Leaf)) {
             throw "Publish output is missing $requiredFile."
         }
@@ -90,13 +90,11 @@ try {
             foreach ($item in @('START-HERE.md', 'THIRD-PARTY-NOTICES.md', 'licenses')) {
                 Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stagedApp -Recurse
             }
-            Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'scripts/Setup-Windows-SDK.cmd') -Destination $stagedApp
-            $skip = @('Microsoft.Windows.SDK.NET.dll', 'WinRT.Runtime.dll')
             $zip = [IO.Compression.ZipFile]::Open($stagedZip, [IO.Compression.ZipArchiveMode]::Create)
             try {
                 foreach ($file in (Get-ChildItem -LiteralPath $stagedApp -Recurse -File)) {
                     $relative = [IO.Path]::GetRelativePath($stagedApp, $file.FullName).Replace('\', '/')
-                    if ($relative -in $skip -or $file.Extension -ieq '.pdb') { continue }
+                    if ($file.Extension -ieq '.pdb') { continue }
                     $entry = "War-Thunder-Legacy-Replay/$relative"
                     [IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
                         $zip, $file.FullName, $entry, [IO.Compression.CompressionLevel]::Optimal) | Out-Null
