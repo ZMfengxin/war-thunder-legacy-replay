@@ -12,7 +12,7 @@
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <Product>War Thunder Legacy Replay</Product>
     <AssemblyTitle>War Thunder Legacy Replay</AssemblyTitle>
-    <Version>1.0.3</Version>
+    <Version>0.0.1</Version>
     <UseWinUI>true</UseWinUI>
     <WindowsPackageType>None</WindowsPackageType>
     <EnableMsixTooling>true</EnableMsixTooling>
