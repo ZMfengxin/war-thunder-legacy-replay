@@ -20,7 +20,7 @@
 
 本程序使用以独立 `SteamKit2.dll` 提供的 SteamKit2。使用者可以用接口兼容的修改版替换此 DLL。为遵守 LGPL 2.1 第 6 条，本项目也允许用户为自身使用修改与 SteamKit2 链接的程序，并为调试这些修改进行逆向工程。SteamKit2 及其源码的权利依 LGPL 条款行使。
 
-本版本使用 SteamKit2 3.2.0 的上游公开 NuGet 二进制。对应源码随本项目的 [GitHub Release](https://github.com/ZMfengxin/war-thunder-legacy-replay/releases/tag/v1.0.2) 单独提供，上游代码位于 [SteamKit2 3.2.0 对应提交](https://github.com/SteamRE/SteamKit/tree/c31ce16a766c35a0a3a94a6802f13e9bbd2a1281)。
+本版本使用 SteamKit2 3.2.0 的上游公开 NuGet 二进制。对应源码随本项目的 [GitHub Release](https://github.com/ZMfengxin/war-thunder-legacy-replay/releases/tag/v1.0.3) 单独提供，上游代码位于 [SteamKit2 3.2.0 对应提交](https://github.com/SteamRE/SteamKit/tree/c31ce16a766c35a0a3a94a6802f13e9bbd2a1281)。
 
 ## Windows SDK 与图标
 
@@ -28,4 +28,4 @@
 
 公开 Windows ZIP 随附 [Microsoft.Windows.SDK.NET.Ref 10.0.19041.57](https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref/10.0.19041.57) 中未经修改的 `Microsoft.Windows.SDK.NET.dll` 和 `WinRT.Runtime.dll`，无需用户另行下载。其 [Microsoft Windows SDK 条款原文](https://aka.ms/WinSDKLicenseURL)以文本形式保存在 [licenses/Windows-SDK.txt](licenses/Windows-SDK.txt)，并与 Windows App SDK、.NET Library 条款一起在首次使用须知中显示。Microsoft Windows App SDK 和 WinUI 文件也随应用分发，并保留其适用条款。
 
-界面采用 WinUI 内置符号图标，程序文件使用 Windows 默认图标。《War Thunder》与 Steam 的名称用于说明兼容关系，相关商标归各自权利人所有。本项目是独立社区项目。
+应用图标使用随包的 `Assets/AppIcon.png` 和 `Assets/AppIcon.ico`，其他界面符号采用 WinUI 内置图标。图标中的游戏素材及《War Thunder》、Steam 等相关商标归各自权利人所有，不属于本项目代码许可证的授权范围。本项目是独立社区项目。

@@ -77,7 +77,7 @@ try {
         throw "Desktop publish failed with exit code $LASTEXITCODE."
     }
 
-    foreach ($requiredFile in @('WTReplay.Desktop.exe', 'WTReplay.Desktop.pri', 'coreclr.dll', 'Microsoft.UI.Xaml.dll', 'Microsoft.Windows.SDK.NET.dll', 'WinRT.Runtime.dll', 'e_sqlite3.dll', 'versions.json', 'LICENSE')) {
+    foreach ($requiredFile in @('WTReplay.Desktop.exe', 'WTReplay.Desktop.pri', 'coreclr.dll', 'Microsoft.UI.Xaml.dll', 'Microsoft.Windows.SDK.NET.dll', 'WinRT.Runtime.dll', 'e_sqlite3.dll', 'Assets/AppIcon.ico', 'Assets/AppIcon.png', 'versions.json', 'LICENSE')) {
         if (-not (Test-Path -LiteralPath (Join-Path $stagedApp $requiredFile) -PathType Leaf)) {
             throw "Publish output is missing $requiredFile."
         }

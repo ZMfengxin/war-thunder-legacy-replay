@@ -19,6 +19,6 @@
 
 - 更新前退出程序并备份旧文件夹中的 `data` 目录。把新版解压到新文件夹，把 `data` 复制到新程序旁。录像原件和旧版游戏目录继续保留在原位置。
 - 若启动时提示缺少 DLL，确认使用的是 v1.0.2 或更新的 Windows 包，并将 ZIP 全部解压到可写入的新文件夹后重试。若 Steam 检查或旧版本下载失败，查看程序内「引导」底部的常见问题。
-- 如需核对下载，在 PowerShell 运行 `Get-FileHash .\War-Thunder-Legacy-Replay-v1.0.2-win-x64.zip -Algorithm SHA256`，把结果与同一 Release 中的 `SHA256SUMS.txt` 对照。
+- 如需核对下载，在 PowerShell 运行 `Get-FileHash .\War-Thunder-Legacy-Replay-v1.0.3-win-x64.zip -Algorithm SHA256`，把结果与同一 Release 中的 `SHA256SUMS.txt` 对照。
 
 软件按 [PolyForm Noncommercial 1.0.0](LICENSE) 提供。商业使用需另获授权。[第三方许可与声明](THIRD-PARTY-NOTICES.md)随包提供。

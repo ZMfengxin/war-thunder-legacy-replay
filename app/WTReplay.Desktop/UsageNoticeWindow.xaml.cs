@@ -18,6 +18,8 @@ public sealed partial class UsageNoticeWindow : Window
         NoticeText.Text = UsageNotice.Text;
         Closed += (_, _) => closed = true;
 
+        string icon = Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico");
+        if (File.Exists(icon)) AppWindow.SetIcon(icon);
         var area = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary).WorkArea;
         double scale = GetDpiForWindow(WinRT.Interop.WindowNative.GetWindowHandle(this)) / 96d;
         int width = Math.Min(area.Width, (int)Math.Ceiling(600 * scale));

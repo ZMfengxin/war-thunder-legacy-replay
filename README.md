@@ -72,4 +72,4 @@
 
 本项目采用 [PolyForm Noncommercial 1.0.0](https://github.com/ZMfengxin/war-thunder-legacy-replay/blob/main/LICENSE)。你可以在许可证允许的非商业范围内使用、修改和分发本项目；**商业使用需另获授权**。随附依赖适用[各自的第三方许可](https://github.com/ZMfengxin/war-thunder-legacy-replay/blob/main/THIRD-PARTY-NOTICES.md)。
 
-这是独立的社区项目，与 Gaijin Entertainment 或 Valve 无隶属关系。《War Thunder》、Steam 及相关商标属于各自权利人。本项目不分发游戏客户端或官方游戏素材。
+这是独立的社区项目，与 Gaijin Entertainment 或 Valve 无隶属关系。《War Thunder》、Steam 及相关商标属于各自权利人。本项目不分发游戏客户端。图标中的游戏素材及相关商标属于各自权利人，不属于本项目代码许可证的授权范围。
